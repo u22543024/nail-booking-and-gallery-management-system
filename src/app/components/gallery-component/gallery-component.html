@@ -1,0 +1,354 @@
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-light custom-navbar">
+  <div class="container">
+
+    <a class="navbar-brand" routerLink="/">
+      Nails By <span>Lani</span>.
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#galleryNavbar">
+
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="galleryNavbar">
+
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" routerLink="/gallery">Gallery</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/services">Services</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/about">About Us</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contact">Contact</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/login">Sign In</a>
+        </li>
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+
+<!-- GALLERY HERO -->
+<section class="gallery-hero">
+
+  <div class="container text-center">
+
+    <span class="section-subtitle">OUR NAIL COLLECTION</span>
+
+    <h1>
+      Discover Your <span>Perfect Style</span>
+    </h1>
+
+    <p>
+      Explore our beautiful collection of nail designs.
+      Find inspiration, discover your favourite look
+      and let us bring your nail dreams to life.
+    </p>
+
+    <!-- <div class="breadcrumb-custom">
+      <a routerLink="/">Home</a>
+      <span>/</span>
+      <span>Gallery</span>
+    </div> -->
+
+  </div>
+
+</section>
+
+
+<!-- GALLERY SECTION -->
+<section class="gallery-section">
+
+  <div class="container">
+
+    <div class="section-heading text-center">
+
+      <span class="section-subtitle">GET INSPIRED</span>
+
+      <h2>Our Nail Designs</h2>
+
+      <p>
+        Browse through our collections and find
+        the perfect design for your next appointment.
+      </p>
+
+    </div>
+
+
+    <!-- CATEGORY FILTERS -->
+    <div class="category-filters">
+
+      <button
+        *ngFor="let category of categories"
+        type="button"
+        class="filter-btn"
+        [class.active]="activeCategory === category"
+        (click)="selectCategory(category)">
+
+        {{ category }}
+
+      </button>
+
+    </div>
+
+
+    <!-- LOADING STATE -->
+    <div class="text-center py-5" *ngIf="isLoading">
+
+      <div class="spinner-border" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+
+      <p>Loading our nail designs...</p>
+
+    </div>
+
+
+    <!-- ERROR STATE -->
+    <div class="empty-state" *ngIf="!isLoading && errorMessage">
+
+      <h4>Unable to load gallery</h4>
+
+      <p>{{ errorMessage }}</p>
+
+      <button class="filter-btn" type="button" (click)="loadGalleryItems()">
+        Try Again
+      </button>
+
+    </div>
+
+
+    <!-- NAIL DESIGN GRID -->
+    <div class="row g-4" *ngIf="!isLoading && !errorMessage">
+
+      <div
+        class="col-6 col-md-4"
+        *ngFor="let design of filteredDesigns">
+
+        <div class="gallery-card">
+
+          <div class="gallery-image-wrapper">
+
+            <img
+              [src]="getImageUrl(design.imageUrl)"
+              [alt]="design.title"
+              class="gallery-image">
+
+            <button
+              type="button"
+              class="view-design-btn"
+              (click)="viewDesign(design)">
+
+              <i class="bi bi-eye"></i>
+              View Design
+
+            </button>
+
+          </div>
+
+          <div class="gallery-info">
+
+            <small>{{ design.category }}</small>
+
+            <h5>{{ design.title }}</h5>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- EMPTY STATE -->
+    <div
+      class="empty-state"
+      *ngIf="!isLoading && !errorMessage && filteredDesigns.length === 0">
+
+      <h4>No designs found</h4>
+
+      <p>Try selecting another category.</p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- BOOKING CALL TO ACTION -->
+<section class="gallery-booking">
+
+  <div class="container text-center">
+
+    <span>FOUND YOUR FAVOURITE DESIGN?</span>
+
+    <h2>Let's Make It Happen!</h2>
+
+    <p>
+      Book your appointment today and get the
+      beautiful nails you deserve.
+    </p>
+
+    <a routerLink="/booking" class="btn booking-white-btn">
+      Book Your Appointment
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- DESIGN PREVIEW MODAL -->
+<div
+  class="design-modal"
+  *ngIf="selectedDesign"
+  (click)="closeDesign()">
+
+  <div
+    class="design-modal-content"
+    (click)="$event.stopPropagation()">
+
+    <button
+      type="button"
+      class="modal-close"
+      (click)="closeDesign()">
+
+      &times;
+
+    </button>
+
+    <div class="row g-0">
+
+      <div class="col-md-6">
+
+        <img
+          [src]="getImageUrl(selectedDesign.imageUrl)"
+          [alt]="selectedDesign.title"
+          class="modal-image">
+
+      </div>
+
+      <div class="col-md-6 modal-details">
+
+        <span class="section-subtitle">
+          {{ selectedDesign.category }}
+        </span>
+
+        <h2>{{ selectedDesign.title }}</h2>
+
+        <p>{{ selectedDesign.description }}</p>
+
+        <a
+          routerLink="/booking"
+          [queryParams]="{ designId: selectedDesign.galleryID }"
+          class="btn book-btn">
+
+          Book This Design
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <div class="container">
+
+    <div class="row g-4">
+
+      <div class="col-md-5">
+        <h3 class="footer-logo">Nails By <span>Lani</span>.</h3>
+
+        <p>
+          Bringing beauty, elegance and creativity
+          to your fingertips.
+        </p>
+      </div>
+
+      <div class="col-md-3">
+        <h5>Quick Links</h5>
+        <a routerLink="/">Home</a>
+        <a routerLink="/gallery">Gallery</a>
+        <a routerLink="/services">Services</a>
+        <a routerLink="/booking">Book Appointment</a>
+      </div>
+
+      <div class="col-md-4">
+        <h5>Get In Touch</h5>
+
+        <p>
+          <i class="bi bi-envelope"></i>
+          info@nailsbylani.co.za
+        </p>
+
+        <p>
+          <i class="bi bi-geo-alt"></i>
+          South Africa
+        </p>
+
+        <p class="social-title">Follow Us</p>
+
+        <div class="social-links">
+          <a href="https://wa.me/27XXXXXXXXX" target="_blank"
+             aria-label="WhatsApp">
+            <i class="bi bi-whatsapp"></i>
+          </a>
+
+          <a href="https://www.facebook.com/yourpage" target="_blank"
+             aria-label="Facebook">
+            <i class="bi bi-facebook"></i>
+          </a>
+
+          <a href="https://www.instagram.com/yourpage" target="_blank"
+             aria-label="Instagram">
+            <i class="bi bi-instagram"></i>
+          </a>
+
+          <a href="https://twitter.com/yourpage" target="_blank"
+             aria-label="Twitter">
+            <i class="bi bi-twitter-x"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <hr>
+
+    <div class="copyright text-center">
+      © 2026 Nails By Lani. All Rights Reserved.
+    </div>
+
+  </div>
+
+</footer>

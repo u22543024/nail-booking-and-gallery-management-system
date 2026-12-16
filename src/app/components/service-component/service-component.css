@@ -1,0 +1,133 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f8f8fa;
+  color: #473238;
+}
+
+.services-section {
+  padding: 70px 8%;
+  min-height: 100vh;
+}
+
+.services-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 50px;
+}
+
+.section-subtitle {
+  color: #bd8b98;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.services-header h1 {
+  font-size: 42px;
+  font-weight: 600;
+  margin: 15px 0;
+}
+
+.services-header p {
+  color: #806c72;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.service-card {
+  background: #ffffff;
+  border: 1px solid #eee4e7;
+  border-radius: 12px;
+  padding: 30px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(71, 50, 56, 0.08);
+}
+
+.service-card h3 {
+  font-size: 22px;
+  margin-bottom: 15px;
+  color: #473238;
+}
+
+.service-description {
+  color: #806c72;
+  line-height: 1.7;
+  min-height: 75px;
+}
+
+.service-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 25px 0;
+  gap: 10px;
+}
+
+.service-price {
+  font-size: 22px;
+  font-weight: 600;
+  color: #bd8b98;
+}
+
+.service-duration {
+  font-size: 13px;
+  color: #806c72;
+}
+
+.book-service-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background: #bd8b98;
+  color: white;
+  padding: 12px;
+  border-radius: 6px;
+  transition: background 0.3s ease;
+}
+
+.book-service-btn:hover {
+  background: #a87583;
+}
+
+.loading-message,
+.error-message,
+.empty-message {
+  text-align: center;
+  padding: 30px;
+  color: #806c72;
+}
+
+.error-message {
+  color: #b04455;
+}
+
+@media (max-width: 992px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .services-section {
+    padding: 50px 5%;
+  }
+
+  .services-header h1 {
+    font-size: 32px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,886 @@
+
+<div class="booking-dashboard">
+
+  <!-- HEADER -->
+  <header class="booking-header">
+    <div class="brand">
+      <span class="brand-icon">
+        <i class="bi bi-calendar-heart"></i>
+      </span>
+      <span>Nails By <em> Lani</em></span>
+    </div>
+
+    <div class="header-title">
+      <h2>Schedule Appointment</h2>
+      <p>Nails By Lani Salon – South Africa</p>
+    </div>
+
+    <div class="header-right">
+      <span>Customer Booking</span>
+    </div>
+  </header>
+
+  <!-- BOOKING STEPS -->
+   <div class="booking-steps">
+
+  <div
+    class="step"
+    [class.active]="bookingStep === 1"
+    [class.completed]="bookingStep === 2">
+
+    <span>
+      <i *ngIf="bookingStep === 2" class="bi bi-check"></i>
+      <ng-container *ngIf="bookingStep === 1">1</ng-container>
+    </span>
+
+    <strong>Schedule Appointment</strong>
+  </div>
+
+  <div class="step-line"></div>
+
+  <div
+    class="step"
+    [class.active]="bookingStep === 2">
+
+    <span>2</span>
+    <strong>Confirmation</strong>
+  </div>
+
+</div>
+  <!-- <div class="booking-steps">
+    <div class="step active">
+      <span>1</span>
+      <strong>Schedule Appointment</strong>
+    </div>
+
+    <div class="step-line"></div>
+
+    <div class="step inactive">
+      <span>2</span>
+      <strong>Confirmation</strong>
+    </div>
+  </div> -->
+
+  <!-- NOTIFICATIONS -->
+  <div
+  class="toast-notification"
+  *ngIf="toastVisible"
+  [ngClass]="toastType"
+  role="alert"
+>
+  <div class="toast-icon">
+    <i
+      class="bi"
+      [ngClass]="toastType === 'success'
+        ? 'bi-check-circle-fill'
+        : 'bi-exclamation-circle-fill'"
+    ></i>
+  </div>
+
+  <div class="toast-content">
+    <strong>
+      {{ toastType === 'success' ? 'Success!' : 'Error!' }}
+    </strong>
+
+    <p>{{ toastMessage }}</p>
+  </div>
+
+  <button
+    type="button"
+    class="toast-close"
+    (click)="closeToast()"
+    aria-label="Close notification"
+  >
+    <i class="bi bi-x"></i>
+  </button>
+</div>
+
+  <!-- MAIN CONTENT -->
+  <main class="booking-content" *ngIf="bookingStep === 1">
+
+    <!-- LEFT: CALENDAR -->
+    <section class="calendar-panel">
+      <div class="calendar-toolbar">
+
+  <div class="view-switch">
+
+    <button
+      type="button"
+      [class.active]="activeView === 'quick'"
+      (click)="switchView('quick')">
+
+      Quick View
+
+    </button>
+
+    <button
+      type="button"
+      [class.active]="activeView === 'calendar'"
+      (click)="switchView('calendar')">
+
+      Calendar
+
+    </button>
+
+  </div>
+
+  <span class="calendar-icon">
+    <i class="bi bi-calendar3"></i>
+  </span>
+
+</div>
+
+      <!-- <div class="calendar-toolbar">
+
+        <div class="view-switch">
+          <button type="button" class="active">
+            Quick View
+          </button>
+
+          <button type="button" disabled>
+            Calendar
+          </button>
+        </div>
+
+        <span class="calendar-icon">
+          <i class="bi bi-calendar3"></i>
+        </span>
+
+      </div> -->
+       <div class="calendar-card">
+
+  <!-- ================= QUICK VIEW ================= -->
+
+  <ng-container *ngIf="activeView === 'quick'">
+
+    <div class="calendar-heading">
+
+      <button
+        type="button"
+        (click)="previousWeek()">
+
+        <i class="bi bi-chevron-left"></i>
+
+      </button>
+
+      <strong>{{ weekLabel }}</strong>
+
+      <button
+        type="button"
+        (click)="nextWeek()">
+
+        <i class="bi bi-chevron-right"></i>
+
+      </button>
+
+    </div>
+
+    <div class="availability-heading">
+      <span>Date</span>
+      <span>Available Slots</span>
+    </div>
+
+    <div
+      class="day-row"
+      *ngFor="let day of weekDays">
+
+      <div class="day-name">
+        {{ day.label }}
+      </div>
+
+      <div class="slots-container">
+
+        <span
+          *ngIf="isLoadingSlots"
+          class="day-off">
+
+          Loading...
+
+        </span>
+
+        <div
+          *ngIf="!isLoadingSlots && isDayClosed(day.dateKey)"
+          class="day-off">
+
+          Weekly Off
+
+        </div>
+
+        <ng-container
+          *ngIf="!isLoadingSlots && !isDayClosed(day.dateKey)">
+
+          <ng-container
+            *ngFor="let slot of getDaySlots(day.dateKey)">
+
+            <button
+              type="button"
+              class="time-slot"
+              [class.available]="slot.status === 'Available'"
+              [class.booked]="slot.status === 'Booked'"
+              [class.off]="slot.status === 'Unavailable'"
+              [class.selected]="isSelected(day.dateKey, slot.startTime)"
+              [disabled]="!slot.isSelectable || isLoadingSlots"
+              (click)="selectSlot(day.dateKey, slot.startTime)">
+
+              {{ slot.startTime.substring(0, 5) }}
+
+            </button>
+
+          </ng-container>
+
+          <span
+            *ngIf="getDaySlots(day.dateKey).length === 0"
+            class="day-off">
+
+            No available slots
+
+          </span>
+
+        </ng-container>
+
+      </div>
+
+    </div>
+
+    <div
+      *ngIf="isLoadingSlots"
+      class="text-center p-3">
+
+      <span class="spinner-border spinner-border-sm"></span>
+      Loading weekly availability...
+
+    </div>
+
+  </ng-container>
+
+
+  <!-- ================= MONTHLY CALENDAR ================= -->
+
+  <ng-container *ngIf="activeView === 'calendar'">
+
+    <div class="monthly-calendar">
+
+      <!-- MONTH NAVIGATION -->
+
+      <div class="month-navigation">
+
+        <button
+          type="button"
+          [disabled]="isPreviousMonthDisabled"
+          (click)="previousMonth()">
+
+          <i class="bi bi-chevron-left"></i>
+
+        </button>
+
+        <h3>{{ monthLabel }}</h3>
+
+        <button
+          type="button"
+          (click)="nextMonth()">
+
+          <i class="bi bi-chevron-right"></i>
+
+        </button>
+
+      </div>
+
+
+      <!-- WEEKDAY HEADINGS -->
+
+      <div class="calendar-grid calendar-weekdays">
+
+        <div *ngFor="let day of calendarWeekDays">
+          {{ day }}
+        </div>
+
+      </div>
+
+
+      <!-- CALENDAR DATES -->
+
+      <div class="calendar-grid calendar-dates">
+
+        <button
+          type="button"
+          *ngFor="let day of calendarDays"
+          class="calendar-date"
+
+          [class.other-month]="!day.isCurrentMonth"
+          [class.today]="isToday(day.dateKey)"
+          [class.selected]="selectedDate === day.dateKey"
+
+          [class.date-available]="getCalendarStatus(day.dateKey) === 'available'"
+          [class.date-booked]="getCalendarStatus(day.dateKey) === 'booked'"
+          [class.date-closed]="getCalendarStatus(day.dateKey) === 'closed'"
+          [class.date-unavailable]="getCalendarStatus(day.dateKey) === 'unavailable'"
+          [class.date-past]="getCalendarStatus(day.dateKey) === 'past'"
+
+          [disabled]="isCalendarDateDisabled(day.dateKey) || !day.isCurrentMonth"
+
+          (click)="selectCalendarDate(day.dateKey)">
+
+          <span class="date-number">
+            {{ day.dayNumber }}
+          </span>
+
+          <span
+            class="date-indicator"
+            *ngIf="day.isCurrentMonth && getCalendarStatus(day.dateKey) !== 'past'">
+
+            <span
+              *ngIf="getCalendarStatus(day.dateKey) === 'available'"
+              class="indicator available-indicator">
+            </span>
+
+            <span
+              *ngIf="getCalendarStatus(day.dateKey) === 'booked'"
+              class="indicator booked-indicator">
+            </span>
+
+            <span
+              *ngIf="getCalendarStatus(day.dateKey) === 'closed'"
+              class="indicator closed-indicator">
+            </span>
+
+            <span
+              *ngIf="getCalendarStatus(day.dateKey) === 'unavailable'"
+              class="indicator unavailable-indicator">
+            </span>
+
+          </span>
+
+        </button>
+
+      </div>
+
+
+      <!-- CALENDAR LOADING -->
+
+      <div
+        *ngIf="isLoadingCalendar"
+        class="calendar-loading">
+
+        <span class="spinner-border spinner-border-sm"></span>
+        Checking appointment availability...
+
+      </div>
+
+
+      <!-- CALENDAR LEGEND -->
+
+      <div class="monthly-legend">
+
+        <span>
+          <i class="legend-dot available"></i>
+          Available
+        </span>
+
+        <span>
+          <i class="legend-dot booked"></i>
+          Fully booked
+        </span>
+
+        <span>
+          <i class="legend-dot off"></i>
+          Closed / Unavailable
+        </span>
+
+      </div>
+
+
+      <!-- SELECTED DATE -->
+
+      <div
+        class="selected-date-message"
+        *ngIf="selectedDate">
+
+        <i class="bi bi-calendar-check"></i>
+
+        Selected date:
+        <strong>
+          {{ selectedDate | date:'EEEE, dd MMMM yyyy' }}
+        </strong>
+
+      </div>
+
+    </div>
+
+  </ng-container>
+
+</div>
+
+      <!-- BOOKING LEGEND -->
+      <div class="booking-legend">
+
+        <strong>Booking Legends</strong>
+
+        <span>
+          <i class="legend-dot available"></i>
+          Available
+        </span>
+
+        <span>
+          <i class="legend-dot booked"></i>
+          Booked
+        </span>
+
+        <span>
+          <i class="legend-dot off"></i>
+          Unavailable / Day Off
+        </span>
+
+      </div>
+
+    </section>
+
+    <!-- RIGHT: BOOKING DETAILS -->
+    <aside class="details-panel">
+
+      <!-- SALON LOCATION -->
+      <div class="salon-location">
+
+        <i class="bi bi-geo-alt"></i>
+
+        <span> Nails By Lani Salon, South Africa</span>
+
+        <i class="bi bi-chevron-down"></i>
+
+      </div>
+
+      <!-- DATE AND TIME -->
+      <div class="details-form">
+
+        <div class="form-row">
+
+          <div class="form-group">
+            <label>Appointment Date</label>
+
+            <input
+              type="date"
+              class="form-control"
+              [(ngModel)]="selectedDate"
+              [min]="todayKey()"
+              (ngModelChange)="onCalendarDateSelected($event)">
+          </div>
+
+          <div class="form-group">
+            <label>Time Zone</label>
+
+            <input
+              type="text"
+              class="form-control"
+              value="Africa/Johannesburg"
+              readonly>
+          </div>
+
+        </div>
+
+        <div class="form-row">
+
+          <div class="form-group">
+            <label>Start Time</label>
+
+            <input
+              type="text"
+              class="form-control"
+              [value]="selectedTime || 'Select a time from the calendar'"
+              readonly>
+
+            <small *ngIf="!selectedTime">
+              Select an available time slot from the weekly calendar.
+            </small>
+
+          </div>
+
+          <div class="form-group">
+            <label>End Time</label>
+
+            <input
+              type="text"
+              class="form-control"
+              [value]="endTime || 'Automatically calculated'"
+              readonly>
+          </div>
+
+        </div>
+
+        <!-- CUSTOMER DETAILS -->
+        <div class="form-row">
+
+          <div class="form-group">
+            <label>Customer Name</label>
+
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Customer Name"
+              [(ngModel)]="customer.fullName">
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+
+            <input
+              type="email"
+              class="form-control"
+              placeholder="Email"
+              [(ngModel)]="customer.email">
+          </div>
+
+        </div>
+
+        <div class="form-row">
+
+          <div class="form-group">
+            <label>Phone No.</label>
+
+            <input
+              type="tel"
+              class="form-control"
+              placeholder="Phone Number"
+              [(ngModel)]="customer.phone">
+          </div>
+
+          <div class="form-group">
+            <label>Notes</label>
+
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Notes"
+              [(ngModel)]="customer.notes">
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- SERVICE DETAILS -->
+      <div class="service-heading">
+
+        <h3>Service Details</h3>
+
+        <button
+          type="button"
+          class="add-service-btn"
+          (click)="addService()"
+          [disabled]="selectedServiceId === null || isLoadingServices">
+
+          <i class="bi bi-plus"></i>
+          Add Service
+
+        </button>
+
+      </div>
+
+      <!-- SERVICE SELECTOR -->
+      <div class="service-selector">
+
+        <select
+          class="form-select"
+          [(ngModel)]="selectedServiceId"
+          [disabled]="isLoadingServices">
+
+          <option [ngValue]="null">
+            {{ isLoadingServices
+              ? 'Loading services...'
+              : 'Select a service to add' }}
+          </option>
+
+          <option
+            *ngFor="let service of services"
+            [ngValue]="service.serviceID">
+
+            {{ service.serviceName }} -
+            {{ service.price | currency:'ZAR':'symbol':'1.2-2' }}
+
+          </option>
+
+        </select>
+
+        <small *ngIf="!isLoadingServices && services.length === 0">
+          No active services available.
+        </small>
+
+      </div>
+
+      <!-- SERVICE CART -->
+      <div class="service-table">
+
+        <div class="service-table-header">
+          <span>Service</span>
+          <span>Amount</span>
+          <span>Action</span>
+        </div>
+
+        <!-- EMPTY CART -->
+        <div
+          *ngIf="addedServices.length === 0"
+          class="empty-cart">
+
+          No services in your cart.
+
+        </div>
+
+        <!-- ADDED SERVICES -->
+        <div
+          class="service-table-row"
+          *ngFor="let service of addedServices; let i = index">
+
+          <span>{{ service.serviceName }}</span>
+
+          <span>
+            {{ service.price | currency:'ZAR':'symbol':'1.2-2' }}
+          </span>
+
+          <button
+            type="button"
+            class="remove-btn"
+            (click)="removeService(i)">
+
+            <i class="bi bi-trash"></i>
+
+          </button>
+
+        </div>
+
+        <!-- SERVICE TOTALS -->
+        <ng-container *ngIf="addedServices.length > 0">
+
+          <div class="service-table-row">
+            <strong>Total Duration</strong>
+            <strong>{{ totalDuration }} minutes</strong>
+            <span></span>
+          </div>
+
+          <div class="service-table-row">
+            <strong>Total Amount</strong>
+            <strong>
+              {{ totalPrice | currency:'ZAR':'symbol':'1.2-2' }}
+            </strong>
+            <span></span>
+          </div>
+
+        </ng-container>
+
+      </div>
+
+      <!-- SUBMIT -->
+       <button
+  type="button"
+  class="confirm-booking-btn"
+  (click)="continueToConfirmation()"
+  [disabled]="isLoadingSlots || isSubmitting">
+
+  Continue to Confirmation
+
+  <i class="bi bi-arrow-right"></i>
+
+</button>
+      <!-- <button
+        type="button"
+        class="confirm-booking-btn"
+        (click)="submitBooking()"
+        [disabled]="isSubmitting || isLoadingSlots">
+
+        {{ isSubmitting
+          ? 'Submitting...'
+          : 'Continue to Confirmation' }}
+
+        <i class="bi bi-arrow-right"></i>
+
+      </button> -->
+
+    </aside>
+
+  </main>
+  <!-- STEP 2: CONFIRMATION -->
+<main
+  class="confirmation-page"
+  *ngIf="bookingStep === 2">
+
+  <div class="confirmation-header">
+    <span class="confirmation-subtitle">ALMOST THERE</span>
+    <h1>Review Your Appointment</h1>
+    <p>
+      Please check your booking details before confirming your appointment.
+    </p>
+  </div>
+
+  <div class="confirmation-layout">
+
+    <!-- LEFT: APPOINTMENT SUMMARY -->
+    <section class="confirmation-card">
+
+      <div class="confirmation-card-heading">
+        <div>
+          <span class="section-label">YOUR APPOINTMENT</span>
+          <h2>Appointment Details</h2>
+        </div>
+
+        <i class="bi bi-calendar-heart"></i>
+      </div>
+
+      <div class="appointment-summary">
+
+        <div class="summary-item">
+          <span class="summary-icon">
+            <i class="bi bi-calendar3"></i>
+          </span>
+
+          <div>
+            <small>Appointment Date</small>
+            <strong>{{ formattedSelectedDate }}</strong>
+          </div>
+        </div>
+
+        <div class="summary-item">
+          <span class="summary-icon">
+            <i class="bi bi-clock"></i>
+          </span>
+
+          <div>
+            <small>Appointment Time</small>
+            <strong>{{ selectedTime }} – {{ endTime }}</strong>
+          </div>
+        </div>
+
+        <div class="summary-item">
+          <span class="summary-icon">
+            <i class="bi bi-globe"></i>
+          </span>
+
+          <div>
+            <small>Time Zone</small>
+            <strong>Africa/Johannesburg</strong>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="confirmation-divider"></div>
+
+      <!-- SELECTED SERVICES -->
+      <div class="confirmation-section-heading">
+        <h3>Selected Services</h3>
+        <span>{{ addedServices.length }} service(s)</span>
+      </div>
+
+      <div class="confirmation-service"
+           *ngFor="let service of addedServices">
+
+        <div>
+          <strong>{{ service.serviceName }}</strong>
+          <small>{{ service.durationMinutes }} minutes</small>
+        </div>
+
+        <strong>
+          {{ service.price | currency:'ZAR':'symbol':'1.2-2' }}
+        </strong>
+
+      </div>
+
+      <div class="confirmation-totals">
+
+        <div>
+          <span>Total Duration</span>
+          <strong>{{ totalDuration }} minutes</strong>
+        </div>
+
+        <div class="grand-total">
+          <span>Total Amount</span>
+          <strong>
+            {{ totalPrice | currency:'ZAR':'symbol':'1.2-2' }}
+          </strong>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- RIGHT: CUSTOMER INFORMATION -->
+    <aside class="confirmation-card customer-summary">
+
+      <div class="confirmation-card-heading">
+        <div>
+          <span class="section-label">CONTACT INFORMATION</span>
+          <h2>Your Details</h2>
+        </div>
+
+        <i class="bi bi-person-circle"></i>
+      </div>
+
+      <div class="customer-detail">
+        <small>Full Name</small>
+        <strong>{{ customer.fullName }}</strong>
+      </div>
+
+      <div class="customer-detail">
+        <small>Email Address</small>
+        <strong>{{ customer.email }}</strong>
+      </div>
+
+      <div class="customer-detail">
+        <small>Phone Number</small>
+        <strong>{{ customer.phone }}</strong>
+      </div>
+
+      <div class="customer-detail">
+        <small>Additional Notes</small>
+        <p>
+          {{ customer.notes || 'No additional notes provided.' }}
+        </p>
+      </div>
+
+      <div class="confirmation-notice">
+        <i class="bi bi-info-circle"></i>
+
+        <p>
+          Your appointment request will be submitted to Nails By Lani.
+          Please make sure your contact details and appointment information
+          are correct.
+        </p>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="confirmation-actions">
+
+    <button
+      type="button"
+      class="back-to-booking-btn"
+      (click)="goBackToDetails()"
+      [disabled]="isSubmitting">
+
+      <i class="bi bi-arrow-left"></i>
+      Back to Booking Details
+
+    </button>
+
+    <button
+      type="button"
+      class="final-confirm-btn"
+      (click)="confirmBooking()"
+      [disabled]="isSubmitting">
+
+      <ng-container *ngIf="!isSubmitting">
+        Confirm Booking
+        <i class="bi bi-check-circle"></i>
+      </ng-container>
+
+      <ng-container *ngIf="isSubmitting">
+        <span class="spinner-border spinner-border-sm"></span>
+        Submitting...
+      </ng-container>
+
+    </button>
+
+  </div>
+
+</main>
+
+</div>

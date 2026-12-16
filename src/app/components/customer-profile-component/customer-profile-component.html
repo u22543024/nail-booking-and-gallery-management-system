@@ -1,0 +1,174 @@
+
+<div class="profile-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <span class="section-label">ACCOUNT SETTINGS</span>
+      <h2>My Profile</h2>
+      <p>Manage your personal information and account details.</p>
+    </div>
+
+    <div class="profile-icon">
+      <i class="bi bi-person-circle"></i>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-container" *ngIf="isLoading">
+    <div class="spinner-border"></div>
+    <p>Loading your profile...</p>
+  </div>
+
+  <ng-container *ngIf="!isLoading">
+
+    <!-- Profile Card -->
+    <div class="profile-card">
+
+      <div class="card-heading">
+        <div class="heading-icon">
+          <i class="bi bi-person"></i>
+        </div>
+
+        <div>
+          <h4>Personal Information</h4>
+          <p>Keep your contact details up to date.</p>
+        </div>
+      </div>
+
+      <form #profileForm="ngForm" (ngSubmit)="saveProfile()">
+
+        <div class="profile-avatar-section">
+          <div class="profile-avatar">
+            <i class="bi bi-person-fill"></i>
+          </div>
+
+          <div>
+            <h5>{{ profile.fullName || 'Customer' }}</h5>
+            <span>Customer Account</span>
+          </div>
+        </div>
+
+        <div class="form-divider"></div>
+
+        <div class="row">
+
+          <!-- Full Name -->
+          <div class="col-md-6 form-group">
+            <label for="fullName">Full Name</label>
+
+            <div class="input-wrapper">
+              <i class="bi bi-person"></i>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                [(ngModel)]="profile.fullName"
+                placeholder="Enter your full name"
+                required
+                minlength="2"
+                #fullName="ngModel">
+            </div>
+
+            <small class="validation-error"
+              *ngIf="fullName.invalid && fullName.touched">
+              Please enter your full name.
+            </small>
+          </div>
+
+          <!-- Email -->
+          <div class="col-md-6 form-group">
+            <label for="email">Email Address</label>
+
+            <div class="input-wrapper">
+              <i class="bi bi-envelope"></i>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                [(ngModel)]="profile.email"
+                placeholder="Enter your email address"
+                required
+                email
+                #email="ngModel">
+            </div>
+
+            <small class="validation-error"
+              *ngIf="email.invalid && email.touched">
+              Please enter a valid email address.
+            </small>
+          </div>
+
+          <!-- Phone -->
+          <div class="col-md-6 form-group">
+            <label for="phone">Phone Number</label>
+
+            <div class="input-wrapper">
+              <i class="bi bi-telephone"></i>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                [(ngModel)]="profile.phone"
+                placeholder="Enter your phone number"
+                required
+                #phone="ngModel">
+            </div>
+
+            <small class="validation-error"
+              *ngIf="phone.invalid && phone.touched">
+              Please enter your phone number.
+            </small>
+          </div>
+
+        </div>
+
+        <div class="form-footer">
+          <p>
+            <i class="bi bi-shield-check"></i>
+            Your personal information is kept secure.
+          </p>
+
+          <button
+            type="submit"
+            class="save-btn"
+            [disabled]="isSaving || profileForm.invalid">
+
+            <span *ngIf="!isSaving">
+              <i class="bi bi-check-circle"></i>
+              Save Changes
+            </span>
+
+            <span *ngIf="isSaving">
+              <span class="spinner-border spinner-border-sm"></span>
+              Saving...
+            </span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </ng-container>
+
+  <!-- Toast Notification -->
+  <div
+    class="custom-toast"
+    *ngIf="toastVisible"
+    [class.success]="toastType === 'success'"
+    [class.error]="toastType === 'error'">
+
+    <i
+      [class]="toastType === 'success'
+        ? 'bi bi-check-circle-fill'
+        : 'bi bi-exclamation-circle-fill'">
+    </i>
+
+    <span>{{ toastMessage }}</span>
+
+    <button type="button" (click)="toastVisible = false">
+      <i class="bi bi-x"></i>
+    </button>
+  </div>
+
+</div>
+

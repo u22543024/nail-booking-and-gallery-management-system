@@ -1,0 +1,302 @@
+
+<div class="category-page">
+<!-- Toast Notification -->
+<div
+  class="toast-notification"
+  *ngIf="toastVisible"
+  [ngClass]="toastType">
+
+  <div class="toast-icon">
+    <i
+      class="bi"
+      [ngClass]="toastType === 'success'
+        ? 'bi-check-circle-fill'
+        : 'bi-exclamation-circle-fill'">
+    </i>
+  </div>
+
+  <div class="toast-content">
+    <strong>
+      {{ toastType === 'success' ? 'Success' : 'Error' }}
+    </strong>
+    <span>{{ toastMessage }}</span>
+  </div>
+
+  <button
+    type="button"
+    class="toast-close"
+    (click)="toastVisible = false">
+    <i class="bi bi-x"></i>
+  </button>
+</div>
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <span class="page-subtitle">SERVICE MANAGEMENT</span>
+      <h1>Categories</h1>
+      <p>Organise and manage your nail service categories.</p>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-refresh" (click)="loadCategories()" [disabled]="isLoading">
+        <i class="bi bi-arrow-clockwise"></i>
+        Refresh
+      </button>
+
+      <button class="btn-add" (click)="openAddModal()">
+        <i class="bi bi-plus-lg"></i>
+        Add Category
+      </button>
+    </div>
+  </div>
+  <!-- Statistics -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon total-icon">
+        <i class="bi bi-grid"></i>
+      </div>
+      <div>
+        <span>Total Categories</span>
+        <h2>{{ totalCategories }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon active-icon">
+        <i class="bi bi-check-circle"></i>
+      </div>
+      <div>
+        <span>Active Categories</span>
+        <h2>{{ activeCategories }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon inactive-icon">
+        <i class="bi bi-pause-circle"></i>
+      </div>
+      <div>
+        <span>Inactive Categories</span>
+        <h2>{{ inactiveCategories }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Category Table -->
+  <div class="content-card">
+
+    <div class="table-header">
+      <div>
+        <h3>All Categories</h3>
+        <p>Manage the categories available for your services.</p>
+      </div>
+
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input
+          type="text"
+          [(ngModel)]="searchTerm"
+          placeholder="Search categories..."
+        />
+      </div>
+    </div>
+
+    <div class="table-responsive">
+
+      <table class="category-table">
+
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngIf="isLoading">
+            <td colspan="4" class="state-cell">
+              <div class="loading-state">
+                <span class="spinner-border spinner-border-sm"></span>
+                Loading categories...
+              </div>
+            </td>
+          </tr>
+
+          <tr *ngIf="!isLoading && filteredCategories.length === 0">
+            <td colspan="4" class="state-cell">
+              <div class="empty-state">
+                <i class="bi bi-folder2-open"></i>
+                <h4>No categories found</h4>
+                <p>
+                  {{ searchTerm
+                    ? 'Try another search term.'
+                    : 'Start by adding your first category.' }}
+                </p>
+              </div>
+            </td>
+          </tr>
+
+          <tr *ngFor="let category of filteredCategories">
+
+            <td>
+              <div class="category-name">
+                <div class="category-icon">
+                  <i class="bi bi-tags"></i>
+                </div>
+                <strong>{{ category.categoryName }}</strong>
+              </div>
+            </td>
+
+            <td>
+              <span class="description-text">
+                {{ category.description || 'No description provided' }}
+              </span>
+            </td>
+
+            <td>
+              <span
+                class="status-badge"
+                [ngClass]="category.isActive ? 'status-active' : 'status-inactive'">
+                {{ category.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons">
+
+                <button
+                  class="action-btn edit-btn"
+                  title="Edit category"
+                  (click)="openEditModal(category)">
+                  <i class="bi bi-pencil-square"></i>
+                </button>
+
+                <button
+                  class="action-btn deactivate-btn"
+                  title="Deactivate category"
+                  [disabled]="!category.isActive"
+                  (click)="deactivateCategory(category)">
+                  <i class="bi bi-pause-circle"></i>
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="table-footer" *ngIf="!isLoading">
+      Showing {{ filteredCategories.length }} of {{ totalCategories }} categories
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Add / Edit Modal -->
+<div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+
+  <div class="category-modal" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <div>
+        <span class="page-subtitle">CATEGORY MANAGEMENT</span>
+        <h2>{{ isEditMode ? 'Edit Category' : 'Add Category' }}</h2>
+        <p>
+          {{ isEditMode
+            ? 'Update the category information.'
+            : 'Create a new category for your services.' }}
+        </p>
+      </div>
+
+      <button class="modal-close" (click)="closeModal()" [disabled]="isSaving">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <form #categoryNgForm="ngForm" (ngSubmit)="saveCategory()">
+
+      <div class="modal-body">
+
+        <div class="alert alert-danger" *ngIf="errorMessage">
+          <i class="bi bi-exclamation-circle-fill"></i>
+          {{ errorMessage }}
+        </div>
+
+        <div class="form-group">
+          <label for="categoryName">Category Name <span>*</span></label>
+
+          <input
+            type="text"
+            id="categoryName"
+            name="categoryName"
+            class="form-control"
+            [(ngModel)]="categoryForm.categoryName"
+            placeholder="e.g. Gel Nails"
+            maxlength="100"
+            required
+            #categoryName="ngModel"
+          />
+
+          <small class="validation-error"
+            *ngIf="categoryName.invalid && categoryName.touched">
+            Category name is required.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+
+          <textarea
+            id="description"
+            name="description"
+            class="form-control"
+            [(ngModel)]="categoryForm.description"
+            placeholder="Enter a short description of this category..."
+            rows="4"
+            maxlength="500">
+          </textarea>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn-cancel"
+          (click)="closeModal()"
+          [disabled]="isSaving">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="btn-save"
+          [disabled]="isSaving || categoryNgForm.invalid">
+
+          <span *ngIf="isSaving" class="spinner-border spinner-border-sm"></span>
+
+          <i class="bi bi-check-lg" *ngIf="!isSaving"></i>
+
+          {{ isSaving
+            ? 'Saving...'
+            : (isEditMode ? 'Save Changes' : 'Add Category') }}
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+

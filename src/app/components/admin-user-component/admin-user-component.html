@@ -1,0 +1,136 @@
+
+<div class="users-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <span class="page-subtitle">USER MANAGEMENT</span>
+      <h1>Users</h1>
+      <p>View and monitor registered system users.</p>
+    </div>
+
+    <div class="header-icon">
+      <i class="bi bi-people"></i>
+    </div>
+  </div>
+
+  <!-- Users Table Card -->
+  <div class="users-card">
+
+    <div class="table-header">
+      <div>
+        <h2>System Users</h2>
+        <p>Manage and monitor user accounts.</p>
+      </div>
+
+      <button
+        class="refresh-button"
+        type="button"
+        (click)="loadUsers()"
+        [disabled]="isLoading">
+        <i class="bi bi-arrow-clockwise"></i>
+        Refresh
+      </button>
+    </div>
+
+    <!-- Search -->
+    <div class="table-toolbar">
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input
+          type="text"
+          [(ngModel)]="searchTerm"
+          placeholder="Search by name, email, phone or role...">
+      </div>
+
+      <span class="user-count">
+        {{ filteredUsers.length }} users
+      </span>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-state" *ngIf="isLoading">
+      <div class="spinner-border" role="status"></div>
+      <p>Loading users...</p>
+    </div>
+
+    <!-- Error -->
+    <div class="error-state" *ngIf="!isLoading && errorMessage">
+      <i class="bi bi-exclamation-circle"></i>
+      <p>{{ errorMessage }}</p>
+      <button type="button" (click)="loadUsers()">Try Again</button>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive"
+         *ngIf="!isLoading && !errorMessage">
+
+      <table class="users-table">
+        <thead>
+          <tr>
+            <th>USER</th>
+            <th>EMAIL ADDRESS</th>
+            <th>PHONE</th>
+            <th>ROLE</th>
+            <th>STATUS</th>
+            <th>DATE CREATED</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let user of filteredUsers">
+
+            <td>
+              <div class="user-information">
+                <div class="user-avatar">
+                  {{ user.fullName.charAt(0).toUpperCase() }}
+                </div>
+
+                <span class="user-name">
+                  {{ user.fullName }}
+                </span>
+              </div>
+            </td>
+
+            <td>{{ user.email }}</td>
+
+            <td>{{ user.phone || 'N/A' }}</td>
+
+            <td>
+              <span class="role-label">
+                {{ user.roleName }}
+              </span>
+            </td>
+
+            <td>
+              <span class="status-badge"
+                    [ngClass]="getStatusClass(user.isActive)">
+                <span class="status-dot"></span>
+                {{ user.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+
+            <td>
+              {{ user.createdDate ? (user.createdDate | date:'dd MMM yyyy') : 'N/A' }}
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredUsers.length === 0">
+            <td colspan="6" class="empty-state">
+              <i class="bi bi-people"></i>
+              <p>No users found.</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+    <div class="table-footer" *ngIf="!isLoading && !errorMessage">
+      Showing {{ filteredUsers.length }} of {{ users.length }} users
+    </div>
+
+  </div>
+</div>
+

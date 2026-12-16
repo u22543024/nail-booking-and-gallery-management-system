@@ -1,0 +1,355 @@
+
+<div class="services-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <span class="page-subtitle">SERVICE MANAGEMENT</span>
+      <h1>Services</h1>
+      <p>Manage your nail services, prices and durations.</p>
+    </div>
+
+    <div class="header-actions">
+      <button class="refresh-btn" (click)="loadServices()">
+        <i class="bi bi-arrow-clockwise"></i>
+        Refresh
+      </button>
+
+      <button class="add-btn" (click)="openAddForm()">
+        <i class="bi bi-plus-lg"></i>
+        Add Service
+      </button>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert-message success-message">
+    <i class="bi bi-check-circle"></i>
+    {{ successMessage }}
+    <button (click)="successMessage = ''">
+      <i class="bi bi-x"></i>
+    </button>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert-message error-message">
+    <i class="bi bi-exclamation-circle"></i>
+    {{ errorMessage }}
+    <button (click)="errorMessage = ''">
+      <i class="bi bi-x"></i>
+    </button>
+  </div>
+
+  <!-- Statistics -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon total-icon">
+        <i class="bi bi-gem"></i>
+      </div>
+      <div>
+        <span class="stat-label">Total Services</span>
+        <h2>{{ totalServices }}</h2>
+        <p>All available services</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon active-icon">
+        <i class="bi bi-check-circle"></i>
+      </div>
+      <div>
+        <span class="stat-label">Active Services</span>
+        <h2>{{ activeServices }}</h2>
+        <p>Currently available for booking</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon inactive-icon">
+        <i class="bi bi-pause-circle"></i>
+      </div>
+      <div>
+        <span class="stat-label">Inactive Services</span>
+        <h2>{{ inactiveServices }}</h2>
+        <p>Not available for booking</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Services Table -->
+  <div class="content-card">
+
+    <div class="content-header">
+      <div>
+        <h2>All Services</h2>
+        <p>View and manage your salon services.</p>
+      </div>
+
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input
+          type="text"
+          [(ngModel)]="searchTerm"
+          (ngModelChange)="searchServices()"
+          placeholder="Search services..."
+        />
+      </div>
+    </div>
+
+    <div *ngIf="isLoading" class="loading-state">
+      <div class="spinner-border" role="status"></div>
+      <p>Loading services...</p>
+    </div>
+
+    <div class="table-responsive" *ngIf="!isLoading">
+      <table class="services-table">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Duration</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let service of filteredServices">
+
+            <td>
+              <div class="service-info">
+                <div class="service-icon">
+                  <i class="bi bi-gem"></i>
+                </div>
+                <div>
+                  <strong>{{ service.serviceName }}</strong>
+                  <span>Service #{{ service.serviceID }}</span>
+                </div>
+              </div>
+            </td>
+             <td>
+              <span class="category-badge">
+                {{ service.categoryName || 'Uncategorised' }}
+              </span>
+            </td>
+            <td class="description-cell">
+              {{ service.description || 'No description' }}
+            </td>
+
+            <td class="price-cell">
+              {{ formatPrice(service.price) }}
+            </td>
+
+            <td>{{ service.durationMinutes }} minutes</td>
+
+            <td>
+              <span
+                class="status-badge"
+                [ngClass]="service.isActive ? 'status-active' : 'status-inactive'"
+              >
+                {{ service.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons">
+                <button
+                  class="edit-btn"
+                  title="Edit service"
+                  (click)="openEditForm(service)"
+                >
+                  <i class="bi bi-pencil-square"></i>
+                </button>
+
+                <button
+                  class="deactivate-btn"
+                  title="Deactivate service"
+                  [disabled]="!service.isActive"
+                  (click)="deactivateService(service)"
+                >
+                  <i class="bi bi-pause-circle"></i>
+                </button>
+              </div>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredServices.length === 0">
+            <td colspan="6" class="empty-state">
+              <i class="bi bi-gem"></i>
+              <h3>No services found</h3>
+              <p>
+                {{
+                  searchTerm
+                    ? 'Try searching with another service name.'
+                    : 'Add your first service to get started.'
+                }}
+              </p>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-footer" *ngIf="!isLoading">
+      Showing {{ filteredServices.length }} of {{ totalServices }} services
+    </div>
+
+  </div>
+
+  <!-- Add / Edit Service Form -->
+  <div class="modal-overlay" *ngIf="showForm" (click)="closeForm()">
+
+    <div class="service-modal" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <div>
+          <span class="page-subtitle">SERVICE DETAILS</span>
+          <h2>{{ isEditMode ? 'Edit Service' : 'Add New Service' }}</h2>
+          <p>
+            {{
+              isEditMode
+                ? 'Update the details of this service.'
+                : 'Enter the details of the new salon service.'
+            }}
+          </p>
+        </div>
+
+        <button class="close-btn" (click)="closeForm()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <form (ngSubmit)="saveService()" #serviceNgForm="ngForm">
+
+        <div class="form-group">
+          <label for="serviceName">Service Name</label>
+          <input
+            id="serviceName"
+            type="text"
+            name="serviceName"
+            [(ngModel)]="serviceForm.serviceName"
+            placeholder="e.g. Gel Nails"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea
+            id="description"
+            name="description"
+            [(ngModel)]="serviceForm.description"
+            rows="3"
+            placeholder="Describe the service..."
+          ></textarea>
+        </div>
+         <!-- Category -->
+        <div class="form-group">
+          <label for="categoryID">Service Category</label>
+
+          <select
+            id="categoryID"
+            name="categoryID"
+            [(ngModel)]="serviceForm.categoryID"
+            required
+            [disabled]="isLoadingCategories || categories.length === 0"
+          >
+            <option [ngValue]="0" disabled>
+              {{
+                isLoadingCategories
+                  ? 'Loading categories...'
+                  : 'Select a category'
+              }}
+            </option>
+
+            <option
+              *ngFor="let category of categories"
+              [ngValue]="category.categoryID"
+            >
+              {{ category.categoryName }}
+            </option>
+          </select>
+
+          <small *ngIf="!isLoadingCategories && categories.length === 0">
+            No active categories available. Please add a category first.
+          </small>
+        </div>
+        <div class="form-row">
+
+          <div class="form-group">
+            <label for="price">Price (R)</label>
+            <input
+              id="price"
+              type="number"
+              name="price"
+              [(ngModel)]="serviceForm.price"
+              min="0.01"
+              step="0.01"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="duration">Duration (minutes)</label>
+            <input
+              id="duration"
+              type="number"
+              name="durationMinutes"
+              [(ngModel)]="serviceForm.durationMinutes"
+              min="1"
+              step="1"
+              required
+            />
+          </div>
+
+        </div>
+
+        <div class="form-group status-form-group" *ngIf="isEditMode">
+          <label for="isActive">Service Status</label>
+          <select
+            id="isActive"
+            name="isActive"
+            [(ngModel)]="serviceForm.isActive"
+          >
+            <option [ngValue]="true">Active</option>
+            <option [ngValue]="false">Inactive</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button
+            type="button"
+            class="cancel-btn"
+            (click)="closeForm()"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="save-btn"
+            [disabled]="isSaving || serviceNgForm.invalid"
+          >
+            <i class="bi" [ngClass]="isEditMode ? 'bi-check-lg' : 'bi-plus-lg'"></i>
+            {{
+              isSaving
+                ? 'Saving...'
+                : isEditMode
+                  ? 'Update Service'
+                  : 'Save Service'
+            }}
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>
+

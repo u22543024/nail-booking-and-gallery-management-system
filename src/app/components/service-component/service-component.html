@@ -1,0 +1,65 @@
+<section class="services-section">
+
+  <div class="services-header">
+    <span class="section-subtitle">WHAT WE OFFER</span>
+
+    <h1>Our Services</h1>
+
+    <p>
+      Discover our range of nail treatments, carefully designed
+      to make you feel beautiful, confident and polished.
+    </p>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-message" *ngIf="isLoading">
+    Loading services...
+  </div>
+
+  <!-- Error -->
+  <div class="error-message" *ngIf="!isLoading && errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Services -->
+  <div class="services-grid"
+       *ngIf="!isLoading && !errorMessage">
+
+    <div class="service-card"
+         *ngFor="let service of services">
+
+      <div class="service-card-content">
+
+        <h3>{{ service.serviceName }}</h3>
+
+        <p class="service-description">
+          {{ service.description }}
+        </p>
+
+        <div class="service-details">
+
+          <span class="service-price">
+            R{{ service.price | number:'1.2-2' }}
+          </span>
+
+          <span class="service-duration">
+            {{ service.durationMinutes }} minutes
+          </span>
+
+        </div>
+
+        <a routerLink="/booking" class="book-service-btn">
+          Book Now
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="empty-message" *ngIf="services.length === 0">
+      No services are currently available.
+    </div>
+
+  </div>
+
+</section>

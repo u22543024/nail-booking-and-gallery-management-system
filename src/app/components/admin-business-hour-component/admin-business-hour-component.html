@@ -1,0 +1,153 @@
+<div class="business-hours-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <span class="page-subtitle">BUSINESS MANAGEMENT</span>
+      <h1>Business Hours</h1>
+      <p>Manage your salon's weekly opening and closing hours.</p>
+    </div>
+
+    <div class="header-icon">
+      <i class="bi bi-clock-history"></i>
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <div class="summary-card">
+    <div class="summary-icon">
+      <i class="bi bi-calendar-week"></i>
+    </div>
+
+    <div>
+      <span>Weekly Schedule</span>
+      <h3>Operating Hours</h3>
+      <p>Set the hours customers can book appointments.</p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div
+    class="toast-message"
+    [class.success]="toastType === 'success'"
+    [class.error]="toastType === 'error'"
+    *ngIf="toastVisible">
+
+    <i
+      class="bi"
+      [class.bi-check-circle-fill]="toastType === 'success'"
+      [class.bi-exclamation-circle-fill]="toastType === 'error'">
+    </i>
+
+    {{ toastMessage }}
+  </div>
+
+  <!-- Business Hours Card -->
+  <div class="hours-card">
+
+    <div class="card-header">
+      <div>
+        <h2>Weekly Schedule</h2>
+        <p>Configure the opening hours for each day of the week.</p>
+      </div>
+
+      <span class="timezone">
+        <i class="bi bi-globe2"></i>
+        South Africa (SAST)
+      </span>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-state" *ngIf="loading">
+      <div class="spinner-border" role="status"></div>
+      <p>Loading business hours...</p>
+    </div>
+
+    <!-- Days -->
+    <div class="days-list" *ngIf="!loading">
+
+      <div
+        class="day-row"
+        *ngFor="let hour of businessHours">
+
+        <div class="day-information">
+          <div class="day-icon">
+            <i class="bi bi-calendar-day"></i>
+          </div>
+
+          <div>
+            <h3>{{ getDayName(hour.dayOfWeek) }}</h3>
+            <span>{{ hour.isClosed ? 'Closed' : 'Open for bookings' }}</span>
+          </div>
+        </div>
+
+        <div class="time-controls" [class.disabled]="hour.isClosed">
+
+          <div class="time-field">
+            <label>Opening time</label>
+
+            <input
+              type="time"
+              [(ngModel)]="hour.openingTime"
+              [disabled]="hour.isClosed">
+          </div>
+
+          <div class="time-separator">
+            <i class="bi bi-arrow-right"></i>
+          </div>
+
+          <div class="time-field">
+            <label>Closing time</label>
+
+            <input
+              type="time"
+              [(ngModel)]="hour.closingTime"
+              [disabled]="hour.isClosed">
+          </div>
+
+        </div>
+
+        <div class="closed-control">
+          <label class="switch">
+            <input
+              type="checkbox"
+              [checked]="hour.isClosed"
+              (change)="hour.isClosed = !hour.isClosed">
+
+            <span class="switch-slider"></span>
+          </label>
+
+          <span>{{ hour.isClosed ? 'Closed' : 'Open' }}</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="card-footer" *ngIf="!loading">
+      <div class="footer-note">
+        <i class="bi bi-info-circle"></i>
+        Changes will affect the availability of customer bookings.
+      </div>
+
+      <button
+        type="button"
+        class="save-button"
+        [disabled]="saving"
+        (click)="saveBusinessHours()">
+
+        <span
+          class="spinner-border spinner-border-sm"
+          *ngIf="saving">
+        </span>
+
+        <i class="bi bi-check2-circle" *ngIf="!saving"></i>
+
+        {{ saving ? 'Saving...' : 'Save Changes' }}
+      </button>
+    </div>
+
+  </div>
+
+</div>

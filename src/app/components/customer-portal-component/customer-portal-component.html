@@ -1,0 +1,118 @@
+
+<div class="customer-layout">
+
+  <!-- Sidebar -->
+  <aside class="customer-sidebar"
+         [class.collapsed]="isSidebarCollapsed">
+
+    <!-- Brand -->
+    <div class="sidebar-brand">
+      <h2 *ngIf="!isSidebarCollapsed">NAILS BY LANI</h2>
+      <h2 *ngIf="isSidebarCollapsed">NBL</h2>
+
+      <span *ngIf="!isSidebarCollapsed">
+        CUSTOMER PORTAL
+      </span>
+    </div>
+
+    <!-- Sidebar Toggle -->
+    <button class="sidebar-toggle"
+            (click)="toggleSidebar()"
+            [title]="isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'">
+
+      <i [class]="isSidebarCollapsed
+        ? 'bi bi-list'
+        : 'bi bi-layout-sidebar-inset'"></i>
+
+    </button>
+
+    <!-- Navigation -->
+    <nav class="sidebar-menu">
+
+      <p class="menu-heading" *ngIf="!isSidebarCollapsed">
+        MY ACCOUNT
+      </p>
+
+      <a
+        *ngFor="let item of navigationItems"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="sidebar-link"
+        [title]="isSidebarCollapsed ? item.label : ''">
+
+        <i [class]="item.icon"></i>
+
+        <span *ngIf="!isSidebarCollapsed">
+          {{ item.label }}
+        </span>
+
+      </a>
+
+    </nav>
+
+    <!-- Bottom Navigation -->
+    <div class="sidebar-bottom">
+
+      <a routerLink="/booking"
+         class="sidebar-link"
+         [title]="isSidebarCollapsed ? 'Book Appointment' : ''">
+
+        <i class="bi bi-calendar-plus"></i>
+
+        <span *ngIf="!isSidebarCollapsed">
+          Book Appointment
+        </span>
+
+      </a>
+
+      <a routerLink="/"
+         class="sidebar-link"
+         [title]="isSidebarCollapsed ? 'Visit Website' : ''">
+
+        <i class="bi bi-house"></i>
+
+        <span *ngIf="!isSidebarCollapsed">
+          Visit Website
+        </span>
+
+      </a>
+
+      <button class="logout-btn"
+              (click)="logout()"
+              [title]="isSidebarCollapsed ? 'Logout' : ''">
+
+        <i class="bi bi-box-arrow-left"></i>
+
+        <span *ngIf="!isSidebarCollapsed">
+          Logout
+        </span>
+
+      </button>
+
+    </div>
+
+  </aside>
+
+  <!-- Main Content -->
+  <main class="customer-main">
+
+    <div class="customer-topbar">
+      <div>
+        <span class="topbar-label">CUSTOMER ACCOUNT</span>
+        <h3>Welcome, {{ customerName }}</h3>
+      </div>
+
+      <div class="customer-avatar">
+        <i class="bi bi-person-fill"></i>
+      </div>
+    </div>
+
+    <div class="customer-content">
+      <router-outlet></router-outlet>
+    </div>
+
+  </main>
+
+</div>
+

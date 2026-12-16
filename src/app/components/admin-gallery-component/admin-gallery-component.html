@@ -1,0 +1,355 @@
+<div class="gallery-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <span class="page-subtitle">CONTENT MANAGEMENT</span>
+      <h1>Gallery</h1>
+      <p>Manage and showcase your nail designs.</p>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-refresh" (click)="loadGalleryItems()">
+        <i class="bi bi-arrow-clockwise"></i>
+        Refresh
+      </button>
+
+      <button class="btn-add" (click)="openAddForm()">
+        <i class="bi bi-plus-lg"></i>
+        Add Image
+      </button>
+    </div>
+  </div>
+
+  <!-- Alerts -->
+  <div class="alert-success" *ngIf="successMessage">
+    <i class="bi bi-check-circle"></i>
+    {{ successMessage }}
+    <button (click)="clearMessages()">&times;</button>
+  </div>
+
+  <div class="alert-error" *ngIf="errorMessage">
+    <i class="bi bi-exclamation-circle"></i>
+    {{ errorMessage }}
+    <button (click)="clearMessages()">&times;</button>
+  </div>
+
+  <!-- Statistics -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon total">
+        <i class="bi bi-images"></i>
+      </div>
+      <div>
+        <span>Total Images</span>
+        <h2>{{ totalImages }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon active">
+        <i class="bi bi-check-circle"></i>
+      </div>
+      <div>
+        <span>Active Images</span>
+        <h2>{{ activeImages }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon inactive">
+        <i class="bi bi-eye-slash"></i>
+      </div>
+      <div>
+        <span>Inactive Images</span>
+        <h2>{{ inactiveImages }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Filters -->
+  <div class="gallery-toolbar">
+
+    <div class="search-box">
+      <i class="bi bi-search"></i>
+
+      <input
+        type="text"
+        placeholder="Search gallery..."
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="filterGalleryItems()"
+      />
+    </div>
+
+    <select
+      [(ngModel)]="selectedCategory"
+      (ngModelChange)="filterGalleryItems()"
+    >
+      <option *ngFor="let category of categories" [value]="category">
+        {{ category }}
+      </option>
+    </select>
+
+    <select
+      [(ngModel)]="selectedStatus"
+      (ngModelChange)="filterGalleryItems()"
+    >
+      <option value="All">All Statuses</option>
+      <option value="Active">Active</option>
+      <option value="Inactive">Inactive</option>
+    </select>
+
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="spinner-border"></div>
+    <p>Loading gallery images...</p>
+  </div>
+
+  <!-- Gallery Grid -->
+  <div class="gallery-grid" *ngIf="!isLoading">
+
+    <div class="gallery-card" *ngFor="let item of filteredGalleryItems">
+
+      <div class="gallery-image">
+
+        <img
+          [src]="getImageUrl(item.imageUrl)"
+          [alt]="item.title"
+        />
+
+        <span
+          class="status-badge"
+          [class.active]="item.isActive"
+          [class.inactive]="!item.isActive"
+        >
+          {{ item.isActive ? 'Active' : 'Inactive' }}
+        </span>
+
+      </div>
+
+      <div class="gallery-details">
+
+        <div class="gallery-category">
+          {{ item.category }}
+        </div>
+
+        <h3>{{ item.title }}</h3>
+
+        <p>{{ item.description || 'No description available.' }}</p>
+
+        <div class="gallery-card-footer">
+
+          <span class="gallery-date">
+            <i class="bi bi-calendar3"></i>
+            {{ item.createdDate | date:'dd MMM yyyy' }}
+          </span>
+
+          <div class="gallery-actions">
+
+            <button
+              class="action-btn edit"
+              title="Edit"
+              (click)="openEditForm(item)"
+            >
+              <i class="bi bi-pencil-square"></i>
+            </button>
+
+            <button
+              class="action-btn toggle"
+              [title]="item.isActive ? 'Deactivate' : 'Activate'"
+              (click)="toggleStatus(item)"
+            >
+              <i
+                class="bi"
+                [class.bi-eye]="!item.isActive"
+                [class.bi-eye-slash]="item.isActive"
+              ></i>
+            </button>
+
+            <button
+              class="action-btn delete"
+              title="Delete"
+              (click)="deleteGalleryItem(item)"
+            >
+              <i class="bi bi-trash3"></i>
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Empty State -->
+    <div
+      class="empty-state"
+      *ngIf="filteredGalleryItems.length === 0"
+    >
+      <i class="bi bi-images"></i>
+      <h3>No gallery images found</h3>
+      <p>Try changing your search or add a new gallery image.</p>
+
+      <button class="btn-add" (click)="openAddForm()">
+        <i class="bi bi-plus-lg"></i>
+        Add Image
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Add/Edit Modal -->
+  <div
+    class="modal-overlay"
+    *ngIf="showForm"
+    (click)="closeForm()"
+  >
+
+    <div class="gallery-modal" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <div>
+          <span class="page-subtitle">GALLERY MANAGEMENT</span>
+          <h2>{{ isEditMode ? 'Edit Gallery Image' : 'Add Gallery Image' }}</h2>
+        </div>
+
+        <button class="close-btn" (click)="closeForm()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <form (ngSubmit)="saveGalleryItem()" #galleryNgForm="ngForm">
+
+        <div class="modal-body">
+
+          <div class="form-group">
+            <label>Image Title *</label>
+
+            <input
+              type="text"
+              name="title"
+              [(ngModel)]="galleryForm.title"
+              placeholder="e.g. Elegant French Nails"
+              required
+              maxlength="100"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+
+            <textarea
+              name="description"
+              [(ngModel)]="galleryForm.description"
+              placeholder="Describe this nail design..."
+              rows="3"
+              maxlength="500"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Category *</label>
+
+            <select
+              name="category"
+              [(ngModel)]="galleryForm.category"
+              required
+            >
+              <option value="" disabled>Select category</option>
+              <option value="Acrylic">Acrylic</option>
+              <option value="Gel">Gel</option>
+              <option value="French Tips">French Tips</option>
+              <option value="Nail Art">Nail Art</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <!-- Image Upload -->
+          <div class="form-group">
+            <label>Gallery Image {{ isEditMode ? '(Optional)' : '*' }}</label>
+
+            <div class="image-upload-area">
+
+              <input
+                type="file"
+                id="galleryImage"
+                accept=".jpg,.jpeg,.png,.webp"
+                (change)="onImageSelected($event)"
+              />
+
+              <label for="galleryImage" class="upload-label" *ngIf="!imagePreview">
+                <i class="bi bi-cloud-arrow-up"></i>
+                <strong>Choose an image</strong>
+                <span>JPG, PNG or WEBP (Max 5 MB)</span>
+              </label>
+
+              <div class="image-preview" *ngIf="imagePreview">
+
+                <img [src]="imagePreview" alt="Gallery preview" />
+
+                <button
+                  type="button"
+                  class="remove-image-btn"
+                  (click)="removeSelectedImage()"
+                >
+                  <i class="bi bi-x-lg"></i>
+                </button>
+
+              </div>
+
+            </div>
+          </div>
+
+          <div class="form-group status-field" *ngIf="isEditMode">
+            <label class="status-toggle">
+              <input
+                type="checkbox"
+                name="isActive"
+                [(ngModel)]="galleryForm.isActive"
+              />
+              <span>Display this image in the public gallery</span>
+            </label>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn-cancel"
+            (click)="closeForm()"
+            [disabled]="isSaving"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="btn-add"
+            [disabled]="isSaving || !galleryNgForm.valid"
+          >
+            <span
+              class="spinner-border spinner-border-sm"
+              *ngIf="isSaving"
+            ></span>
+
+            <i class="bi bi-check-lg" *ngIf="!isSaving"></i>
+
+            {{ isSaving ? 'Saving...' : (isEditMode ? 'Update Image' : 'Save Image') }}
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

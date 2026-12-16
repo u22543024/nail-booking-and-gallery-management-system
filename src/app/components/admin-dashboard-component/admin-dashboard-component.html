@@ -1,0 +1,243 @@
+
+<div class="dashboard-page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <span class="page-subtitle">NAILS BY LANI</span>
+      <h1>Dashboard</h1>
+      <p>Here's an overview of your salon's activity.</p>
+    </div>
+
+    <button class="refresh-btn"
+            type="button"
+            (click)="loadDashboard()"
+            [disabled]="isLoading">
+      <i class="bi bi-arrow-clockwise"></i>
+      Refresh
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="spinner-border"></div>
+    <p>Loading dashboard...</p>
+  </div>
+
+  <ng-container *ngIf="!isLoading">
+
+    <!-- Error -->
+    <div class="error-message" *ngIf="errorMessage">
+      <i class="bi bi-exclamation-circle"></i>
+      {{ errorMessage }}
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="summary-grid">
+
+      <div class="summary-card">
+        <div class="summary-icon appointments-icon">
+          <i class="bi bi-calendar2-week"></i>
+        </div>
+        <div>
+          <span>Total Appointments</span>
+          <h2>{{ totalAppointments }}</h2>
+          <small>All bookings</small>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-icon customers-icon">
+          <i class="bi bi-person-heart"></i>
+        </div>
+        <div>
+          <span>Total Customers</span>
+          <h2>{{ totalCustomers }}</h2>
+          <small>Registered customers</small>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-icon services-icon">
+          <i class="bi bi-stars"></i>
+        </div>
+        <div>
+          <span>Total Services</span>
+          <h2>{{ totalServices }}</h2>
+          <small>Salon services</small>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-icon users-icon">
+          <i class="bi bi-people"></i>
+        </div>
+        <div>
+          <span>System Users</span>
+          <h2>{{ totalUsers }}</h2>
+          <small>{{ activeUsers }} active accounts</small>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Appointment Overview -->
+    <div class="overview-grid">
+
+      <div class="overview-card">
+        <div class="section-heading">
+          <div>
+            <h2>Appointment Overview</h2>
+            <p>Current booking status breakdown.</p>
+          </div>
+          <i class="bi bi-calendar-check"></i>
+        </div>
+
+        <div class="status-overview">
+
+          <div class="status-item">
+            <div class="status-label">
+              <span class="status-indicator pending"></span>
+              Pending
+            </div>
+            <strong>{{ pendingAppointments }}</strong>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill pending-fill"
+                 [style.width.%]="totalAppointments ? pendingAppointments / totalAppointments * 100 : 0">
+            </div>
+          </div>
+
+          <div class="status-item">
+            <div class="status-label">
+              <span class="status-indicator confirmed"></span>
+              Confirmed
+            </div>
+            <strong>{{ confirmedAppointments }}</strong>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill confirmed-fill"
+                 [style.width.%]="totalAppointments ? confirmedAppointments / totalAppointments * 100 : 0">
+            </div>
+          </div>
+
+          <div class="status-item">
+            <div class="status-label">
+              <span class="status-indicator completed"></span>
+              Completed
+            </div>
+            <strong>{{ completedAppointments }}</strong>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill completed-fill"
+                 [style.width.%]="totalAppointments ? completedAppointments / totalAppointments * 100 : 0">
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- User Overview -->
+      <div class="overview-card">
+        <div class="section-heading">
+          <div>
+            <h2>User Accounts</h2>
+            <p>System account activity.</p>
+          </div>
+          <i class="bi bi-shield-check"></i>
+        </div>
+
+        <div class="user-stat">
+          <span>Active Accounts</span>
+          <strong>{{ activeUsers }}</strong>
+        </div>
+
+        <div class="user-stat">
+          <span>Inactive Accounts</span>
+          <strong>{{ inactiveUsers }}</strong>
+        </div>
+
+        <div class="user-stat">
+          <span>Total Accounts</span>
+          <strong>{{ totalUsers }}</strong>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Upcoming Appointments -->
+    <div class="upcoming-card">
+
+      <div class="section-heading">
+        <div>
+          <h2>Upcoming Appointments</h2>
+          <p>Your next five scheduled bookings.</p>
+        </div>
+        <i class="bi bi-calendar-event"></i>
+      </div>
+
+      <div class="table-responsive">
+        <table class="dashboard-table">
+
+          <thead>
+            <tr>
+              <th>BOOKING ID</th>
+              <th>CUSTOMER</th>
+              <th>DATE</th>
+              <th>TIME</th>
+              <th>AMOUNT</th>
+              <th>STATUS</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let appointment of upcomingAppointments">
+
+              <td>#{{ appointment.appointmentID }}</td>
+
+              <td>
+                <strong>{{ appointment.fullName }}</strong>
+                <small>{{ appointment.email }}</small>
+              </td>
+
+              <td>
+                {{ appointment.appointmentDate | date:'dd MMM yyyy' }}
+              </td>
+
+              <td>
+                {{ appointment.startTime }}
+              </td>
+
+              <td>
+                R{{ getAppointmentTotal(appointment) | number:'1.2-2' }}
+              </td>
+
+              <td>
+                <span class="status-badge"
+                      [ngClass]="getStatusClass(appointment.status)">
+                  {{ appointment.status }}
+                </span>
+              </td>
+
+            </tr>
+
+            <tr *ngIf="upcomingAppointments.length === 0">
+              <td colspan="6" class="empty-state">
+                <i class="bi bi-calendar-x"></i>
+                <p>No upcoming appointments.</p>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </ng-container>
+
+</div>

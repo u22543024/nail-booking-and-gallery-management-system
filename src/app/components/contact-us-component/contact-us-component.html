@@ -1,0 +1,238 @@
+
+<div class="contact-page">
+<!-- Toast Notification -->
+<div
+  class="custom-toast"
+  *ngIf="toastVisible"
+  [ngClass]="toastType">
+
+  <div class="toast-icon">
+    <i
+      class="bi"
+      [ngClass]="toastType === 'success'
+        ? 'bi-check-circle-fill'
+        : 'bi-exclamation-circle-fill'">
+    </i>
+  </div>
+
+  <div class="toast-content">
+    <strong>
+      {{ toastType === 'success' ? 'Success!' : 'Error!' }}
+    </strong>
+
+    <p>{{ toastMessage }}</p>
+  </div>
+
+  <button
+    type="button"
+    class="toast-close"
+    (click)="toastVisible = false">
+    <i class="bi bi-x-lg"></i>
+  </button>
+
+</div>
+  <!-- Page Header -->
+  <section class="contact-header">
+    <span class="section-subtitle">WE WOULD LOVE TO HEAR FROM YOU</span>
+    <h1>Get In Touch</h1>
+    <p>
+      Have a question, need assistance or want to know more about our services?
+      Send us a message and we'll get back to you.
+    </p>
+  </section>
+
+  <!-- Contact Content -->
+  <section class="contact-container">
+
+    <!-- Contact Information -->
+    <div class="contact-info">
+
+      <span class="section-subtitle">CONTACT US</span>
+      <h2>Let's Talk Nails</h2>
+
+      <p class="info-description">
+        We're here to help you with bookings, services and any questions
+        you may have.
+      </p>
+
+      <div class="info-item">
+        <div class="info-icon">
+          <i class="bi bi-envelope"></i>
+        </div>
+
+        <div>
+          <h4>Email Us</h4>
+          <p>info@nailsbylani.co.za</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">
+          <i class="bi bi-geo-alt"></i>
+        </div>
+
+        <div>
+          <h4>Location</h4>
+          <p>South Africa</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">
+          <i class="bi bi-clock"></i>
+        </div>
+
+        <div>
+          <h4>Business Hours</h4>
+          <p>Please contact us for availability.</p>
+        </div>
+      </div>
+
+      <div class="contact-socials">
+        <h4>Follow Us</h4>
+
+        <div class="social-icons">
+          <a href="#" aria-label="Instagram">
+            <i class="bi bi-instagram"></i>
+          </a>
+
+          <a href="#" aria-label="Facebook">
+            <i class="bi bi-facebook"></i>
+          </a>
+
+          <a href="#" aria-label="WhatsApp">
+            <i class="bi bi-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact-form-card">
+
+      <div class="form-heading">
+        <h2>Send Us a Message</h2>
+        <p>Fill in the form below and we'll get back to you.</p>
+      </div>
+
+      <form #contactForm="ngForm" (ngSubmit)="sendMessage()">
+
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            class="form-control"
+            placeholder="Enter your full name"
+            [(ngModel)]="contact.fullName"
+            required
+            #fullName="ngModel">
+
+          <small class="validation-error"
+            *ngIf="fullName.invalid && fullName.touched">
+            Please enter your full name.
+          </small>
+        </div>
+
+        <div class="form-row">
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-control"
+              placeholder="Enter your email"
+              [(ngModel)]="contact.email"
+              required
+              email
+              #email="ngModel">
+
+            <small class="validation-error"
+              *ngIf="email.invalid && email.touched">
+              Please enter a valid email address.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              class="form-control"
+              placeholder="Enter your phone number"
+              [(ngModel)]="contact.phone">
+          </div>
+
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Subject</label>
+
+          <input
+            type="text"
+            id="subject"
+            name="subject"
+            class="form-control"
+            placeholder="What is your enquiry about?"
+            [(ngModel)]="contact.subject"
+            required
+            #subject="ngModel">
+
+          <small class="validation-error"
+            *ngIf="subject.invalid && subject.touched">
+            Please enter a subject.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Your Message</label>
+
+          <textarea
+            id="message"
+            name="message"
+            class="form-control"
+            rows="5"
+            placeholder="Write your message here..."
+            [(ngModel)]="contact.message"
+            required
+            #message="ngModel">
+          </textarea>
+
+          <small class="validation-error"
+            *ngIf="message.invalid && message.touched">
+            Please enter your message.
+          </small>
+        </div>
+
+        <button
+          type="submit"
+          class="send-btn"
+          [disabled]="contactForm.invalid || isLoading">
+
+          <span *ngIf="!isLoading">
+            Send Message
+            <i class="bi bi-send"></i>
+          </span>
+
+          <span *ngIf="isLoading">
+            <span class="spinner-border spinner-border-sm"></span>
+            Sending...
+          </span>
+
+        </button>
+
+      </form>
+
+    </div>
+
+  </section>
+
+</div>

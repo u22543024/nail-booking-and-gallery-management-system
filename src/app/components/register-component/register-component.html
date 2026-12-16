@@ -1,0 +1,192 @@
+
+<section class="register-page">
+
+  <div class="register-container">
+
+    <!-- Image Section -->
+    <div class="register-image">
+      <div class="image-overlay">
+        <span>NAILS BY LANI</span>
+        <h2>Your Beauty Journey Starts Here</h2>
+        <p>Your Nails, Your Style, Your Statement.</p>
+      </div>
+    </div>
+
+    <!-- Registration Form -->
+    <div class="register-form-container">
+
+      <div class="register-heading">
+        <span class="section-subtitle">JOIN NAILS BY LANI</span>
+        <h1>Create Account</h1>
+        <p>Create an account to book and manage your appointments.</p>
+      </div>
+
+      <form (ngSubmit)="onRegister()" #registerForm="ngForm">
+        <!-- Error Message -->
+        <div class="error-message" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </div>
+
+        <!-- Success Message -->
+        <div class="success-message" *ngIf="successMessage">
+          {{ successMessage }}
+        </div>
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            class="form-control"
+            placeholder="Enter your full name"
+            [(ngModel)]="registerData.fullName"
+            required
+            minlength="2"
+            #fullName="ngModel"
+          />
+          <small class="validation-error"
+            *ngIf="fullName.invalid && fullName.touched">
+            Please enter your full name.
+          </small>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-control"
+            placeholder="Enter your email address"
+            [(ngModel)]="registerData.email"
+            required
+            email
+            #email="ngModel"
+          />
+          <small class="validation-error"
+            *ngIf="email.invalid && email.touched">
+            Please enter a valid email address.
+          </small>
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            class="form-control"
+            placeholder="Enter your phone number"
+            [(ngModel)]="registerData.phone"
+            required
+            pattern="^[0-9+ ]{10,15}$"
+            #phone="ngModel"
+          />
+          <small class="validation-error"
+            *ngIf="phone.invalid && phone.touched">
+            Please enter a valid phone number.
+          </small>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password">Password</label>
+
+          <div class="password-input">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              id="password"
+              name="password"
+              class="form-control"
+              placeholder="Create a password"
+              [(ngModel)]="registerData.password"
+              required
+              minlength="8"
+              #password="ngModel"
+            />
+
+           <button
+              type="button"
+              class="password-toggle"
+              (click)="showPassword = !showPassword"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+
+              <i [class]="showPassword ? 'bi bi-eye' : 'bi bi-eye-slash'"></i>
+
+            </button>
+          </div>
+
+          <small class="validation-error"
+            *ngIf="password.invalid && password.touched">
+            Password must contain at least 8 characters.
+          </small>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+
+          <div class="password-input">
+            <input
+              [type]="showConfirmPassword ? 'text' : 'password'"
+              id="confirmPassword"
+              name="confirmPassword"
+              class="form-control"
+              placeholder="Confirm your password"
+              [(ngModel)]="registerData.confirmPassword"
+              required
+              #confirmPassword="ngModel"
+            />
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="showConfirmPassword = !showConfirmPassword"
+              [attr.aria-label]="showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'">
+
+              <i [class]="showConfirmPassword ? 'bi bi-eye' : 'bi bi-eye-slash'"></i>
+
+            </button>
+          </div>
+
+          <small class="validation-error"
+            *ngIf="confirmPassword.touched &&
+                   registerData.confirmPassword !== registerData.password">
+            Passwords do not match.
+          </small>
+        </div>
+
+        
+
+        <!-- Register Button -->
+        <button
+          type="submit"
+          class="register-btn"
+          [disabled]="registerForm.invalid ||
+                      registerData.password !== registerData.confirmPassword">
+         <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+
+           {{ isLoading ? 'Creating...' : 'Create Account' }}
+        </button>
+
+      </form>
+
+      <!-- Login Link -->
+      <div class="login-link">
+        <p>Already have an account?
+          <a routerLink="/login">Sign In</a>
+        </p>
+      </div>
+
+      <div class="back-home">
+        <a routerLink="/">← Back to Home</a>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

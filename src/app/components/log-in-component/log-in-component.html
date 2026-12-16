@@ -1,0 +1,129 @@
+
+<section class="login-page">
+
+  <div class="login-container">
+
+    <!-- Login Image -->
+    <div class="login-image">
+      <div class="image-overlay">
+        <span>NAILS BY LANI</span>
+        <h2>Beauty at Your Fingertips</h2>
+        <p>Your Nails, Your Style, Your Statement.</p>
+      </div>
+    </div>
+
+    <!-- Login Form -->
+    <div class="login-form-container">
+
+      <div class="login-heading">
+        <span class="section-subtitle">WELCOME BACK</span>
+        <h1>Sign In</h1>
+        <p>Sign in to access your Nails By Lani account.</p>
+      </div>
+
+      <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email Address</label>
+
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-control"
+            placeholder="Enter your email address"
+            [(ngModel)]="loginData.email"
+            required
+            email
+            #email="ngModel"
+          />
+
+          <small class="validation-error"
+            *ngIf="email.invalid && email.touched">
+            Please enter a valid email address.
+          </small>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password">Password</label>
+
+          <div class="password-input">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              id="password"
+              name="password"
+              class="form-control"
+              placeholder="Enter your password"
+              [(ngModel)]="loginData.password"
+              required
+              #password="ngModel"
+            />
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="showPassword = !showPassword"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+
+              <i [class]="showPassword ? 'bi bi-eye' : 'bi bi-eye-slash'"></i>
+            </button>
+          </div>
+
+          <small class="validation-error"
+            *ngIf="password.invalid && password.touched">
+            Password is required.
+          </small>
+        </div>
+
+        <!-- Forgot Password -->
+        <div class="forgot-password">
+          <a routerLink="/forgot-password">Forgot Password?</a>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </div>
+
+        <!-- Login Button -->
+         <button
+  type="submit"
+  class="login-btn"
+  [disabled]="loginForm.invalid || isLoading">
+
+  <span *ngIf="!isLoading">Sign In</span>
+
+  <span *ngIf="isLoading">
+    <span class="spinner-border spinner-border-sm me-2"></span>
+    Signing In...
+  </span>
+
+</button>
+        <!-- <button
+          type="submit"
+          class="login-btn"
+          [disabled]="loginForm.invalid">
+          Sign In
+        </button> -->
+
+      </form>
+
+      <!-- Register Link -->
+      <div class="register-link">
+        <p>Don't have an account?
+          <a routerLink="/register">Create an Account</a>
+        </p>
+      </div>
+
+      <div class="back-home">
+        <a routerLink="/">← Back to Home</a>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+

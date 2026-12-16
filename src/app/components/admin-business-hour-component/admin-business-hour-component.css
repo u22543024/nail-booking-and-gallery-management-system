@@ -1,0 +1,411 @@
+.business-hours-page {
+  padding: 30px;
+  background: #faf8f8;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+/* Page Header */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.page-subtitle {
+  color: #bd788b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.page-header h1 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  color: #473238;
+  margin: 8px 0;
+}
+
+.page-header p {
+  color: #888;
+  font-size: 14px;
+  margin: 0;
+}
+
+.header-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 14px;
+  background: #f4e5e9;
+  color: #bd788b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+/* Summary */
+.summary-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  padding: 20px 24px;
+  border: 1px solid #f0e5e8;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.summary-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #f8edf0;
+  color: #bd788b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.summary-card span {
+  color: #999;
+  font-size: 12px;
+}
+
+.summary-card h3 {
+  color: #473238;
+  font-size: 17px;
+  margin: 3px 0;
+  font-weight: 600;
+}
+
+.summary-card p {
+  color: #999;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* Main Card */
+.hours-card {
+  background: #fff;
+  border: 1px solid #f0e5e8;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f1e9eb;
+}
+
+.card-header h2 {
+  font-family: Georgia, serif;
+  color: #473238;
+  font-size: 21px;
+  margin: 0 0 7px;
+}
+
+.card-header p {
+  color: #999;
+  font-size: 13px;
+  margin: 0;
+}
+
+.timezone {
+  background: #f9eff2;
+  color: #a45f74;
+  padding: 9px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Day Rows */
+.days-list {
+  padding: 8px 24px;
+}
+
+.day-row {
+  display: grid;
+  grid-template-columns: 1.1fr 2fr 0.7fr;
+  align-items: center;
+  gap: 25px;
+  padding: 21px 0;
+  border-bottom: 1px solid #f3edef;
+}
+
+.day-row:last-child {
+  border-bottom: none;
+}
+
+.day-information {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.day-icon {
+  width: 42px;
+  height: 42px;
+  background: #f8edf0;
+  color: #bd788b;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.day-information h3 {
+  font-size: 14px;
+  color: #473238;
+  font-weight: 600;
+  margin: 0 0 5px;
+}
+
+.day-information span {
+  color: #999;
+  font-size: 11px;
+}
+
+/* Time Inputs */
+.time-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+  align-items: end;
+  column-gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.time-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.time-field label {
+  font-size: 11px;
+  color: #999;
+}
+
+.time-field input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid #eadde1;
+  background: #fff;
+  border-radius: 7px;
+  padding: 10px;
+  color: #473238;
+  font-size: 13px;
+  outline: none;
+}
+
+.time-field input:focus {
+  border-color: #bd788b;
+  box-shadow: 0 0 0 3px rgba(189, 120, 139, 0.10);
+}
+
+.time-field input:disabled {
+  background: #f7f5f5;
+  cursor: not-allowed;
+}
+
+.time-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  padding-bottom: 10px;
+  color: #bd788b;
+  box-sizing: border-box;
+}
+
+.time-controls.disabled {
+  opacity: 0.45;
+}
+
+/* Open / Closed Switch */
+.closed-control {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  color: #777;
+  font-size: 12px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 39px;
+  height: 21px;
+  margin: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch-slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background: #ddd;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+.switch-slider::before {
+  position: absolute;
+  content: "";
+  height: 15px;
+  width: 15px;
+  left: 3px;
+  bottom: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.switch input:checked + .switch-slider {
+  background: #bd788b;
+}
+
+.switch input:checked + .switch-slider::before {
+  transform: translateX(18px);
+}
+
+/* Card Footer */
+.card-footer {
+  padding: 20px 24px;
+  background: #fdfbfb;
+  border-top: 1px solid #f1e9eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-note {
+  color: #999;
+  font-size: 12px;
+}
+
+.footer-note i {
+  color: #bd788b;
+  margin-right: 5px;
+}
+
+.save-button {
+  border: none;
+  background: #bd788b;
+  color: #fff;
+  padding: 12px 21px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.2s;
+}
+
+.save-button:hover:not(:disabled) {
+  background: #a96579;
+}
+
+.save-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Loading */
+.loading-state {
+  padding: 60px 20px;
+  text-align: center;
+  color: #bd788b;
+}
+
+.loading-state p {
+  color: #999;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+/* Toast */
+.toast-message {
+  padding: 13px 17px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toast-message.success {
+  background: #edf7f0;
+  color: #32734a;
+}
+
+.toast-message.error {
+  background: #fff0f0;
+  color: #bd4141;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .day-row {
+    grid-template-columns: 1fr 1.5fr;
+  }
+
+  .closed-control {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .business-hours-page {
+    padding: 18px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+  }
+
+  .card-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .day-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .closed-control {
+    grid-column: auto;
+    justify-content: flex-start;
+  }
+
+  .card-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .save-button {
+    justify-content: center;
+  }
+}

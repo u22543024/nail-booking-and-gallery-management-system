@@ -1,0 +1,306 @@
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-light custom-navbar">
+  <div class="container">
+
+    <a class="navbar-brand" routerLink="/">
+      Nails By <span>Lani</span>.
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#galleryNavbar">
+
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="galleryNavbar">
+
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item">
+          <a class="nav-link active" routerLink="/">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/gallery">Gallery</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/services">Services</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/about">About Us</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contact">Contact</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/login">Sign In</a>
+        </li>
+      </ul>
+
+      <!-- <a routerLink="/booking" class="btn book-btn">
+        Book Appointment
+      </a> -->
+
+    </div>
+  </div>
+</nav>
+<!-- HERO SECTION -->
+<section class="hero-section">
+
+  <div class="container">
+    <div class="row align-items-center">
+
+      <div class="col-lg-6 hero-content">
+
+        <span class="hero-subtitle">
+          BEAUTY AT YOUR FINGERTIPS
+        </span>
+
+        <h1>
+          Your Nails,
+          Your Style,
+          <span>Your Statement.</span>
+        </h1>
+
+        <p>
+          Discover beautiful nail designs, explore our services and book your next nail appointment with ease.
+        </p>
+
+        <div class="hero-buttons">
+          <a routerLink="/booking" class="btn primary-btn">
+            Book Your Appointment
+          </a>
+
+          <a routerLink="/gallery" class="btn secondary-btn">
+            Explore Designs
+          </a>
+        </div>
+
+        <div class="hero-note">
+          <span>♡</span> Beautiful nails. Beautiful confidence.
+        </div>
+
+      </div>
+
+      <div class="col-lg-6 hero-image-wrapper">
+        <img
+          src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=1000"
+          alt="Beautiful professional nail design"
+          class="hero-image">
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+<!-- INTRODUCTION -->
+<section class="intro-section text-center">
+
+  <div class="container">
+
+    <span class="section-subtitle">WELCOME TO LUXE NAILS</span>
+
+    <h2>
+      Where Beauty Meets <span>Creativity</span>
+    </h2>
+
+    <p>
+      We believe every set of nails tells a story.
+      Whether you love simple elegance or bold creative designs,
+      we are here to bring your vision to life.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- NAIL DESIGNS -->
+<section class="design-section">
+
+  <div class="container">
+
+    <div class="section-heading text-center">
+      <span class="section-subtitle">OUR COLLECTION</span>
+      <h2>Explore Our Nail Designs</h2>
+      <p>Find inspiration for your next beautiful set.</p>
+    </div>
+
+    <div class="row g-4">
+
+      <div
+        class="col-md-4"
+        *ngFor="let design of nailDesigns">
+
+        <div class="design-card">
+
+          <img
+            [src]="design.image"
+            [alt]="design.name">
+
+          <div class="design-info">
+            <small>{{ design.category }}</small>
+            <h5>{{ design.name }}</h5>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- <div class="text-center mt-5">
+      <a routerLink="/gallery" class="btn secondary-btn">
+        View All Designs
+      </a>
+    </div> -->
+
+  </div>
+
+</section>
+
+
+<!-- SERVICES -->
+<section class="services-section">
+
+  <div class="container">
+
+    <div class="section-heading text-center">
+      <span class="section-subtitle">WHAT WE OFFER</span>
+      <h2>Our Beauty Services</h2>
+      <p>Everything you need for beautiful, well-maintained nails.</p>
+    </div>
+
+    <div class="row g-4">
+
+      <div
+        class="col-md-6 col-lg-3"
+        *ngFor="let service of services">
+
+        <div class="service-card">
+
+          <div class="service-icon">
+            {{ service.icon }}
+          </div>
+
+          <h5>{{ service.name }}</h5>
+
+          <p>{{ service.description }}</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- BOOKING CALL TO ACTION -->
+<section class="booking-section">
+
+  <div class="container text-center">
+
+    <span>YOUR NEXT BEAUTIFUL SET STARTS HERE</span>
+
+    <h2>Ready for Your Next Nail Appointment?</h2>
+
+    <p>
+      Browse our designs, choose your preferred service
+      and book your appointment today.
+    </p>
+
+    <a routerLink="/booking" class="btn booking-white-btn">
+      Book Your Appointment
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <div class="container">
+
+    <div class="row g-4">
+
+      <div class="col-md-5">
+        <h3 class="footer-logo">Nails By <span>Lani</span>.</h3>
+
+        <p>
+          Bringing beauty, elegance and creativity
+          to your fingertips.
+        </p>
+      </div>
+
+      <div class="col-md-3">
+        <h5>Quick Links</h5>
+        <a routerLink="/">Home</a>
+        <a routerLink="/gallery">Gallery</a>
+        <a routerLink="/services">Services</a>
+        <a routerLink="/booking">Book Appointment</a>
+      </div>
+
+      <div class="col-md-4">
+  <h5>Get In Touch</h5>
+
+  <p>
+    <i class="bi bi-envelope"></i>
+    info@nailsbylani.co.za
+  </p>
+
+  <p>
+    <i class="bi bi-geo-alt"></i>
+    South Africa
+  </p>
+
+  <p class="social-title">Follow Us</p>
+
+  <div class="social-links">
+    <a href="https://wa.me/27XXXXXXXXX" target="_blank"
+       aria-label="WhatsApp">
+      <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <a href="https://www.facebook.com/yourpage" target="_blank"
+       aria-label="Facebook">
+      <i class="bi bi-facebook"></i>
+    </a>
+
+    <a href="https://www.instagram.com/yourpage" target="_blank"
+       aria-label="Instagram">
+      <i class="bi bi-instagram"></i>
+    </a>
+
+    <a href="https://twitter.com/yourpage" target="_blank"
+       aria-label="Twitter">
+      <i class="bi bi-twitter-x"></i>
+    </a>
+  </div>
+</div>
+
+    </div>
+
+    <hr>
+
+    <div class="copyright text-center">
+      © 2026 Nails By Lani. All Rights Reserved.
+    </div>
+
+  </div>
+
+</footer>
+
+
+

@@ -1,0 +1,161 @@
+<div class="appointments-page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <span class="section-label">MY BOOKINGS</span>
+            <h2>My Appointments</h2>
+            <p>View and keep track of all your nail appointments.</p>
+        </div>
+
+        <button class="refresh-btn" (click)="refreshAppointments()"
+            [disabled]="isLoading">
+            <i class="bi bi-arrow-clockwise"></i>
+            Refresh
+        </button>
+    </div>
+
+    <!-- Appointment Statistics -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon total">
+                <i class="bi bi-calendar2-check"></i>
+            </div>
+            <div>
+                <span>Total Appointments</span>
+                <h3>{{ appointments.length }}</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon upcoming">
+                <i class="bi bi-calendar-event"></i>
+            </div>
+            <div>
+                <span>Upcoming</span>
+                <h3>
+                    {{ completedCount}}
+                </h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon completed">
+                <i class="bi bi-check-circle"></i>
+            </div>
+            <div>
+                <span>Completed</span>
+                <h3>
+                    {{ completedCount}}
+                </h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Error Message -->
+    <div class="alert-message error" *ngIf="errorMessage">
+        <i class="bi bi-exclamation-circle"></i>
+        {{ errorMessage }}
+    </div>
+
+    <!-- Filters -->
+    <div class="appointments-card">
+
+        <div class="appointments-toolbar">
+            <div>
+                <h4>Appointment History</h4>
+                <p>All your bookings in one place.</p>
+            </div>
+
+            <div class="filter-buttons">
+                <button
+                    *ngFor="let filter of ['All', 'Upcoming', 'Completed', 'Cancelled']"
+                    [class.active]="selectedFilter === filter"
+                    (click)="selectedFilter = filter">
+                    {{ filter }}
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div class="loading-state" *ngIf="isLoading">
+            <div class="spinner-border"></div>
+            <p>Loading your appointments...</p>
+        </div>
+
+        <!-- Table -->
+        <div class="table-responsive" *ngIf="!isLoading">
+            <table class="appointments-table" *ngIf="filteredAppointments.length > 0">
+                <thead>
+                    <tr>
+                        <th>DATE</th>
+                        <th>TIME</th>
+                        <th>SERVICES</th>
+                        <th>DURATION</th>
+                        <th>AMOUNT</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let appointment of filteredAppointments">
+
+                        <td>
+                            <strong>
+                                {{ formatDate(appointment.appointmentDate) }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {{ appointment.startTime }} - {{ appointment.endTime }}
+                        </td>
+
+                        <td>
+                            <div class="service-list">
+                                <span *ngFor="let service of appointment.services">
+                                    {{ service.serviceName }}
+                                </span>
+                            </div>
+                        </td>
+
+                        <td>
+                            {{ getTotalDuration(appointment) }} min
+                        </td>
+
+                        <td class="amount">
+                            R{{ getTotalAmount(appointment) | number:'1.2-2' }}
+                        </td>
+
+                        <td>
+                            <span class="status-badge"
+                                [ngClass]="getStatusClass(appointment.status)">
+                                {{ appointment.status }}
+                            </span>
+                        </td>
+
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Empty State -->
+            <div class="empty-state" *ngIf="filteredAppointments.length === 0">
+                <i class="bi bi-calendar-x"></i>
+                <h4>No appointments found</h4>
+                <p>
+                    You don't have any
+                    {{ selectedFilter === 'All' ? '' : selectedFilter.toLowerCase() }}
+                    appointments.
+                </p>
+
+                <a routerLink="/booking" class="book-btn"
+                    *ngIf="selectedFilter === 'All' || selectedFilter === 'Upcoming'">
+                    <i class="bi bi-calendar-plus"></i>
+                    Book an Appointment
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>

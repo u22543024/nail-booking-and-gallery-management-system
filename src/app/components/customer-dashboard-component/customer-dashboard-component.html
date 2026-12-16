@@ -1,0 +1,173 @@
+
+<div class="customer-dashboard">
+
+  <!-- Page Header -->
+  <div class="dashboard-header">
+    <div>
+      <span class="welcome-label">CUSTOMER DASHBOARD</span>
+      <h2>Welcome back, {{ customerName }}!</h2>
+      <p>Here's an overview of your nail appointments.</p>
+    </div>
+
+    <a routerLink="/booking" class="book-button">
+      <i class="bi bi-calendar-plus"></i>
+      Book Appointment
+    </a>
+  </div>
+
+  <!-- Error Message -->
+  <div class="alert alert-danger" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-container" *ngIf="isLoading">
+    <div class="spinner-border"></div>
+    <p>Loading your dashboard...</p>
+  </div>
+
+  <ng-container *ngIf="!isLoading">
+
+    <!-- Statistics -->
+    <div class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-icon total-icon">
+          <i class="bi bi-calendar-check"></i>
+        </div>
+        <div>
+          <h3>{{ totalBookings }}</h3>
+          <p>Total Bookings</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon upcoming-icon">
+          <i class="bi bi-calendar-event"></i>
+        </div>
+        <div>
+          <h3>{{ upcomingBookings }}</h3>
+          <p>Upcoming Appointments</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon completed-icon">
+          <i class="bi bi-check-circle"></i>
+        </div>
+        <div>
+          <h3>{{ completedBookings }}</h3>
+          <p>Completed Appointments</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Next Appointment -->
+    <div class="next-appointment-card">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-label">YOUR NEXT VISIT</span>
+          <h3>Next Appointment</h3>
+        </div>
+
+        <i class="bi bi-calendar-heart heading-icon"></i>
+      </div>
+
+      <div *ngIf="nextAppointment; else noNextAppointment"
+           class="next-appointment-content">
+
+        <div class="appointment-date">
+          <i class="bi bi-calendar3"></i>
+          <span>{{ formatDate(nextAppointment.appointmentDate) }}</span>
+        </div>
+
+        <div class="appointment-time">
+          <i class="bi bi-clock"></i>
+          <span>{{ formatTime(nextAppointment.startTime) }}</span>
+        </div>
+
+        <span class="status-badge"
+              [ngClass]="getStatusClass(nextAppointment.status)">
+          {{ nextAppointment.status }}
+        </span>
+
+      </div>
+
+      <ng-template #noNextAppointment>
+        <div class="empty-next-appointment">
+          <i class="bi bi-calendar2-x"></i>
+          <p>You don't have any upcoming appointments.</p>
+          <a routerLink="/booking">Book your next appointment</a>
+        </div>
+      </ng-template>
+
+    </div>
+
+    <!-- Recent Appointments -->
+    <div class="recent-appointments-card">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-label">BOOKING HISTORY</span>
+          <h3>Recent Appointments</h3>
+        </div>
+
+        <a routerLink="/customer/appointments" class="view-all-link">
+          View All <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="table-responsive"
+           *ngIf="appointments.length > 0; else noAppointments">
+
+        <table class="table appointments-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Services</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let appointment of getRecentAppointments()">
+              <td>{{ formatDate(appointment.appointmentDate) }}</td>
+              <td>{{ formatTime(appointment.startTime) }}</td>
+              <td>
+            <span *ngFor="let service of appointment.services; let last = last">
+                {{ service.serviceName }}<span *ngIf="!last">, </span>
+            </span>
+            </td>
+            
+              <td>
+                <span class="status-badge"
+                      [ngClass]="getStatusClass(appointment.status)">
+                  {{ appointment.status }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+      <ng-template #noAppointments>
+        <div class="empty-appointments">
+          <i class="bi bi-calendar-week"></i>
+          <h4>No appointments yet</h4>
+          <p>Your bookings will appear here once you make your first appointment.</p>
+          <a routerLink="/booking" class="book-button">
+            Book an Appointment
+          </a>
+        </div>
+      </ng-template>
+
+    </div>
+
+  </ng-container>
+
+</div>
+

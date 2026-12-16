@@ -1,0 +1,59 @@
+<div class="admin-layout">
+<aside class="admin-sidebar" [class.collapsed]="isSidebarCollapsed">
+
+  <div class="sidebar-brand">
+    <h2 *ngIf="!isSidebarCollapsed">NAILS BY LANI</h2>
+    <h2 *ngIf="isSidebarCollapsed">NBL</h2>
+    <span *ngIf="!isSidebarCollapsed">ADMINISTRATION</span>
+  </div>
+
+  <button class="sidebar-toggle" (click)="toggleSidebar()">
+    <i [class]="isSidebarCollapsed
+      ? 'bi bi-list'
+      : 'bi bi-layout-sidebar-inset'"></i>
+  </button>
+
+  <nav class="sidebar-menu">
+
+    <p class="menu-heading" *ngIf="!isSidebarCollapsed">
+      MAIN MENU
+    </p>
+
+    <a
+      *ngFor="let item of navigationItems"
+      [routerLink]="item.route"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="sidebar-link"
+      [title]="isSidebarCollapsed ? item.label : ''">
+
+      <i [class]="item.icon"></i>
+
+      <span *ngIf="!isSidebarCollapsed">
+        {{ item.label }}
+      </span>
+
+    </a>
+
+  </nav>
+
+  <div class="sidebar-bottom">
+
+    <a routerLink="/" class="sidebar-link">
+      <i class="bi bi-house"></i>
+      <span *ngIf="!isSidebarCollapsed">Visit Website</span>
+    </a>
+
+    <button class="logout-btn" (click)="logout()">
+      <i class="bi bi-box-arrow-left"></i>
+      <span *ngIf="!isSidebarCollapsed">Logout</span>
+    </button>
+
+  </div>
+
+</aside>
+<main class="admin-main">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

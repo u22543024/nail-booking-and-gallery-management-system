@@ -1,0 +1,186 @@
+
+<div class="audit-page">
+
+  <div class="page-header">
+    <div>
+      <span class="page-subtitle">SYSTEM MONITORING</span>
+      <h1>Audit Logs</h1>
+      <p>Monitor and review activities performed across your system.</p>
+    </div>
+
+    <button class="refresh-btn" (click)="loadAuditLogs()">
+      <i class="bi bi-arrow-clockwise"></i>
+      Refresh
+    </button>
+  </div>
+
+  <!-- Statistics -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="bi bi-activity"></i>
+      </div>
+      <div>
+        <span>Total Activities</span>
+        <h3>{{ totalActivities }}</h3>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="bi bi-calendar-check"></i>
+      </div>
+      <div>
+        <span>Today's Activities</span>
+        <h3>{{ todayActivities }}</h3>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="bi bi-people"></i>
+      </div>
+      <div>
+        <span>Active Users Recorded</span>
+        <h3>{{ uniqueUsers }}</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Audit Logs Table -->
+  <div class="logs-card">
+
+    <div class="table-heading">
+      <div>
+        <h2>Activity History</h2>
+        <p>Review system actions and administrative activities.</p>
+      </div>
+
+      <span class="record-count">
+        {{ filteredLogs.length }} records
+      </span>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input
+          type="text"
+          placeholder="Search activities, users..."
+          [(ngModel)]="searchTerm"
+          (ngModelChange)="applyFilters()">
+      </div>
+
+      <select
+        [(ngModel)]="selectedAction"
+        (ngModelChange)="applyFilters()">
+        <option value="All">All Actions</option>
+        <option value="Created">Created</option>
+        <option value="Updated">Updated</option>
+        <option value="Deleted">Deleted</option>
+        <option value="Login">Login</option>
+        <option value="Registered">Registered</option>
+        <option value="Confirmed">Confirmed</option>
+        <option value="Cancelled">Cancelled</option>
+        <option value="Rejected">Rejected</option>
+        <option value="Deactivated">Deactivated</option>
+      </select>
+
+      <select
+        [(ngModel)]="selectedEntity"
+        (ngModelChange)="applyFilters()">
+        <option value="All">All Entities</option>
+        <option value="User">Users</option>
+        <option value="Appointment">Appointments</option>
+        <option value="Service">Services</option>
+        <option value="Gallery">Gallery</option>
+        <option value="BusinessHour">Business Hours</option>
+      </select>
+
+    </div>
+
+    <div *ngIf="isLoading" class="loading-state">
+      <div class="spinner-border"></div>
+      <p>Loading audit logs...</p>
+    </div>
+
+    <div *ngIf="!isLoading && errorMessage" class="error-state">
+      <i class="bi bi-exclamation-circle"></i>
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="!isLoading && !errorMessage" class="table-responsive">
+
+      <table class="table audit-table">
+
+        <thead>
+          <tr>
+            <th>USER</th>
+            <th>ACTION</th>
+            <th>DESCRIPTION</th>
+            <!-- <th>ENTITY</th> -->
+            <th>DATE</th>
+            <th>TIME</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let log of filteredLogs">
+
+            <td>
+              <div class="user-info">
+                <div class="user-avatar">
+                  {{ log.userName?.charAt(0) || '?' | uppercase }}
+                </div>
+
+                <div>
+                  <strong>{{ log.userName || 'Unknown User' }}</strong>
+                  <small>{{ log.userEmail || 'No email available' }}</small>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <span class="action-badge" [ngClass]="getActionClass(log.action)">
+                {{ log.action }}
+              </span>
+            </td>
+
+            <td class="description-cell">
+              {{ log.description }}
+            </td>
+
+            <!-- <td>
+              <span class="entity-name">{{ log.entityName }}</span>
+              <small class="entity-id">ID: {{ log.entityID }}</small>
+            </td> -->
+
+            <td>{{ formatDate(log.createdDate) }}</td>
+
+            <td>{{ formatTime(log.createdDate) }}</td>
+
+          </tr>
+
+          <tr *ngIf="filteredLogs.length === 0">
+            <td colspan="6" class="empty-state">
+              <i class="bi bi-inbox"></i>
+              <h3>No audit logs found</h3>
+              <p>Try changing your search or filters.</p>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
