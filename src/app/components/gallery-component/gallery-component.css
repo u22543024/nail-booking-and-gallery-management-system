@@ -659,10 +659,16 @@
 .custom-navbar .container {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
+}
+
+.custom-navbar .navbar-brand {
+  margin-right: 40px;
+  margin-left: 0;
+  flex-shrink: 0;
 }
 
 .custom-collapse {
