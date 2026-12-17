@@ -96,6 +96,7 @@ import { RouterLink } from '@angular/router';
 import { Gallery } from '../../models/gallery';
 import { GalleryService } from '../../services/gallery-service';
 import { ChangeDetectorRef } from '@angular/core';
+import { environment } from '../../environments/environment.prod';
 
 @Component({
   imports: [CommonModule, RouterLink],
@@ -116,7 +117,7 @@ export class GalleryComponent implements OnInit {
   isLoading = false;
   errorMessage = '';
 
-  private imageBaseUrl = 'https://localhost:7196';
+  private imageBaseUrl =  environment.apiUrl.replace('/api', '');;
 
   constructor(private galleryService: GalleryService, private cdRef: ChangeDetectorRef) {}
 
