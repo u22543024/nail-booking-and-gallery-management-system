@@ -17,7 +17,12 @@
   font-weight: bold;
   color: #473238;
 }
-
+/*navbar brand to left */
+:host ::ng-deep .custom-navbar .navbar-brand {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  transform: translateX(-140px); /* adjust or remove if you only want it left within the container */
+}
 .navbar-brand span,
 .footer-logo span {
   color: #c47d91;

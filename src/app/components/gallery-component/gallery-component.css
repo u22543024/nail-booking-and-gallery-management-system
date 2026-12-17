@@ -120,6 +120,12 @@
   font-weight: bold;
   color: #473238;
 }
+/*navbar brand to left */
+:host ::ng-deep .custom-navbar .navbar-brand {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  transform: translateX(-140px); /* adjust or remove if you only want it left within the container */
+}
 
 .navbar-brand span,
 .footer-logo span {
@@ -659,16 +665,10 @@
 .custom-navbar .container {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
-}
-
-.custom-navbar .navbar-brand {
-  margin-right: 40px;
-  margin-left: 0;
-  flex-shrink: 0;
 }
 
 .custom-collapse {
