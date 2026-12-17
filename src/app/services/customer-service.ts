@@ -4,13 +4,14 @@ import { CustomerAppointment } from '../models/customer-appointment';
 import { Observable } from 'rxjs';
 import { Customer } from '../models/customer';
 import { UpdateCustomerProfileRequest } from '../models/customer-profile';
+import { environment } from '../environments/environment.prod';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CustomerService {
    constructor(private http: HttpClient) {}
-     private apiUrl = 'https://localhost:7196/api/Customers';
+     private apiUrl = `${environment.apiUrl}/Customers`;
 
   getAllCustomers(): Observable<Customer[]> {
     return this.http.get<Customer[]>(this.apiUrl);

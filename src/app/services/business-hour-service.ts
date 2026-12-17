@@ -2,12 +2,13 @@ import { Injectable} from '@angular/core';
 import { Observable } from 'rxjs';
 import { BusinessHour } from '../models/business-hour';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../environments/environment.prod';
 
 @Injectable({
   providedIn: 'root'
 })
 export class BusinessHourService {
-private apiUrl = 'https://localhost:7196/api/BusinessHours';
+private apiUrl = `${environment.apiUrl}/BusinessHours`;
 
   constructor(private http: HttpClient) {}
 

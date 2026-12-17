@@ -2,12 +2,13 @@ import { Injectable} from '@angular/core';
 import { Observable } from 'rxjs';
 import { ContactMessage } from '../models/contact-message';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../environments/environment.prod';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ContactUsService {
-    private apiUrl = 'https://localhost:7196/api/ContactUs';
+    private apiUrl = `${environment.apiUrl}/ContactUs`;
 
   constructor(private http: HttpClient) {}
 

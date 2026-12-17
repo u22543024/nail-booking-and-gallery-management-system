@@ -2,6 +2,7 @@ import { Injectable} from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Gallery } from '../models/gallery';
+import { environment } from '../environments/environment.prod';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +11,7 @@ export class GalleryService {
 
  constructor(private http: HttpClient) {}
 
-  private apiUrl = 'https://localhost:7196/api/Gallery';
+  private apiUrl = `${environment.apiUrl}/Gallery`;
 
   getAllGalleryItems(): Observable<Gallery[]> {
     return this.http.get<Gallery[]>(this.apiUrl);

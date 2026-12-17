@@ -4,13 +4,14 @@ import { AuthApiResponse } from '../models/auth-api-response';
 import { Observable, tap } from 'rxjs';
 import { RegisterRequest } from '../models/register-request';
 import { Login } from '../models/login';
+import { environment } from '../environments/environment.prod';
 
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthenticationService {
-     private apiUrl = 'https://localhost:7196/api/Auth';
+     private apiUrl = `${environment.apiUrl}/Auth`;
 
   constructor(private http: HttpClient) {}
 

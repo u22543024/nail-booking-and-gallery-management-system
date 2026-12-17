@@ -2,6 +2,7 @@ import { Injectable} from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Service } from '../models/service';
+import { environment } from '../environments/environment.prod';
 
 
 @Injectable({
@@ -11,7 +12,7 @@ export class ServiceService {
   
    constructor(private http: HttpClient) {}
 
-  private apiUrl = 'https://localhost:7196/api/Services';
+  private apiUrl = `${environment.apiUrl}/Services`;
 
   getAllServices(): Observable<Service[]> {
   return this.http.get<Service[]>(this.apiUrl);

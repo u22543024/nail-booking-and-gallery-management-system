@@ -4,6 +4,7 @@ import { Gallery } from '../../models/gallery';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ChangeDetectorRef} from '@angular/core';
+import { environment } from '../../environments/environment.prod';
 
 
 @Component({
@@ -16,7 +17,7 @@ export class AdminGalleryComponent implements OnInit {
 
 
   constructor(private cdr: ChangeDetectorRef,private galleryService: GalleryService) {}
-  private readonly imageBaseUrl = 'https://localhost:7196';
+  private readonly imageBaseUrl = environment.apiUrl.replace('/api', '');
 
   galleryItems: Gallery[] = [];
   filteredGalleryItems: Gallery[] = [];

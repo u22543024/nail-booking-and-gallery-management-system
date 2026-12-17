@@ -2,12 +2,13 @@ import { Injectable} from '@angular/core';
 import { Observable } from 'rxjs';
 import { Category } from '../models/category';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../environments/environment.prod';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CategoryService {
-    private apiUrl = 'https://localhost:7196/api/Categories';
+    private apiUrl = `${environment.apiUrl}/Categories`;
 
   constructor(private http: HttpClient) {}
 

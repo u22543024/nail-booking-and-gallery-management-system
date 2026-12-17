@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { Service } from '../models/service';
 import { CreateAppointment } from '../models/create-appointment';
 import { WeeklyAvailability } from '../models/weekly-availability';
+import { environment } from '../environments/environment.prod';
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +14,7 @@ export class BookingService {
   
     constructor(private http: HttpClient) {}
 
-  private apiUrl = 'https://localhost:7196/api';
+  private apiUrl = `${environment.apiUrl}`;
 
   // Get active salon services.
   getActiveServices(): Observable<Service[]> {
