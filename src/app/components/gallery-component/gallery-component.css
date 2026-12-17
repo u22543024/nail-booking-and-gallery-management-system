@@ -120,11 +120,30 @@
   font-weight: bold;
   color: #473238;
 }
-/*navbar brand to left */
+/* navbar brand to left */
 :host ::ng-deep .custom-navbar .navbar-brand {
   margin-left: 0 !important;
   margin-right: auto !important;
-  transform: translateX(-140px); /* adjust or remove if you only want it left within the container */
+  transform: translateX(-140px);
+}
+
+@media (max-width: 1199px) {
+  :host ::ng-deep .custom-navbar .navbar-brand {
+    transform: translateX(-60px);
+  }
+}
+
+@media (max-width: 991px) {
+  :host ::ng-deep .custom-navbar .navbar-brand {
+    transform: none !important;
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 576px) {
+  :host ::ng-deep .custom-navbar .navbar-brand {
+    font-size: 20px;
+  }
 }
 
 .navbar-brand span,
@@ -751,5 +770,48 @@
 
   .custom-collapse .book-btn {
     margin-top: 20px;
+  }
+}
+/*Tabs responsive*/
+@media (max-width: 991px) {
+  :host ::ng-deep .custom-navbar .custom-collapse {
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: 0;
+  }
+
+  :host ::ng-deep .custom-navbar .custom-collapse.show {
+    max-height: 80vh;
+    padding: 16px 20px 24px;
+  }
+
+  :host ::ng-deep .custom-navbar .navbar-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+  }
+
+  :host ::ng-deep .custom-navbar .nav-item {
+    width: 100%;
+    margin: 0;
+  }
+
+  :host ::ng-deep .custom-navbar .nav-link {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 12px 4px;
+    font-size: 15px;
+    white-space: normal;
+  }
+
+  :host ::ng-deep .custom-navbar .book-btn {
+    width: 100%;
+    margin-top: 14px;
+    text-align: center;
   }
 }
