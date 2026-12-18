@@ -45,4 +45,17 @@ export class AuthenticationService {
     localStorage.removeItem('email');
     localStorage.removeItem('role');
   }
+  forgotPassword(email: string) {
+  return this.http.post<{ message: string }>(
+    `${environment.apiUrl}/Auth/forgot-password`,
+    { email }
+  );
+}
+
+resetPassword(token: string, newPassword: string) {
+  return this.http.post<{ message: string }>(
+    `${environment.apiUrl}/Auth/reset-password`,
+    { token, newPassword }
+  );
+}
 }

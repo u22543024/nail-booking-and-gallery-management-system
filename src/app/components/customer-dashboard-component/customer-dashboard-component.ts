@@ -3,9 +3,11 @@ import { CustomerAppointment } from '../../models/customer-appointment';
 import { CustomerService } from '../../services/customer-service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+
 
 @Component({
-  imports: [CommonModule,FormsModule],
+  imports: [CommonModule,FormsModule,RouterLink],
   selector: 'app-customer-dashboard-component',
   styleUrl: './customer-dashboard-component.css',
   templateUrl: './customer-dashboard-component.html',
@@ -66,7 +68,7 @@ export class CustomerDashboardComponent implements OnInit{
     const upcoming = this.appointments.filter(appointment => {
       return (
         appointment.appointmentDate >= today &&
-        ['pending', 'approved'].includes(
+        ['pending', 'approved', 'confirmed'].includes(
           appointment.status?.toLowerCase()
         )
       );
@@ -127,6 +129,7 @@ export class CustomerDashboardComponent implements OnInit{
   getStatusClass(status: string): string {
     switch (status?.toLowerCase()) {
       case 'approved':
+      case 'confirmed':
         return 'status-approved';
 
       case 'pending':

@@ -21,6 +21,8 @@ import { CustomerAppointmentsComponent } from './components/customer-appointment
 import { CustomerProfileComponent } from './components/customer-profile-component/customer-profile-component';
 import { CustomerDashboardComponent } from './components/customer-dashboard-component/customer-dashboard-component';
 import { CustomerPortalComponent } from './components/customer-portal-component/customer-portal-component';
+import { ForgotPasswordComponent } from './components/forgot-password-component/forgot-password-component';
+import { ResetPasswordComponent } from './components/reset-password-component/reset-password-component';
 
 export const routes: Routes = [
     {
@@ -54,6 +56,15 @@ export const routes: Routes = [
     {
         path: 'contact',
         component: ContactUsComponent
+    },
+    {
+       path: 'forgot-password',
+       component: ForgotPasswordComponent
+    },
+    
+    {
+       path: 'reset-password',
+       component: ResetPasswordComponent
     },
     {
         path: 'admin',

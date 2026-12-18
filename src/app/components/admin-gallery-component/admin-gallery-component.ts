@@ -202,22 +202,32 @@ export class AdminGalleryComponent implements OnInit {
 
   // Remove selected image preview
   removeSelectedImage(): void {
-    this.selectedFile = null;
 
-    if (this.isEditMode && this.selectedGalleryId !== null) {
+  this.selectedFile = null;
 
-      const existingItem = this.galleryItems.find(
-        item => item.galleryID === this.selectedGalleryId
-      );
+  const input = document.getElementById(
+    'galleryImage'
+  ) as HTMLInputElement;
 
-      this.imagePreview = existingItem
-        ? this.getImageUrl(existingItem.imageUrl)
-        : null;
-
-    } else {
-      this.imagePreview = null;
-    }
+  if (input) {
+    input.value = '';
   }
+
+  if (this.isEditMode && this.selectedGalleryId !== null) {
+
+    const existingItem = this.galleryItems.find(
+      item => item.galleryID === this.selectedGalleryId
+    );
+
+    this.imagePreview = existingItem
+      ? this.getImageUrl(existingItem.imageUrl)
+      : null;
+
+  } else {
+    this.imagePreview = null;
+  }
+
+}
 
   // Close form
   closeForm(): void {

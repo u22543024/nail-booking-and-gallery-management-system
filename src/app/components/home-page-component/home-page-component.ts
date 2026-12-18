@@ -25,17 +25,17 @@ closeNavbar(): void {
     {
       name: 'Elegant French Tips',
       category: 'Classic Collection',
-      image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=700'
+      image: '/Images/Image-01.jpeg'
     },
     {
       name: 'Pink Glam',
       category: 'Luxury Collection',
-      image: 'https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=700'
+      image: '/Images/Image-04.jpeg'
     },
     {
       name: 'Modern Nail Art',
       category: 'Creative Collection',
-      image: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=700'
+      image: '/Images/Image-03.jpeg'
     }
   ];
 
