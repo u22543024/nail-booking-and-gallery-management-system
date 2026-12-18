@@ -68,7 +68,7 @@ export class CustomerDashboardComponent implements OnInit{
     const upcoming = this.appointments.filter(appointment => {
       return (
         appointment.appointmentDate >= today &&
-        ['pending', 'approved', 'confirmed'].includes(
+        ['pending', 'approved'].includes(
           appointment.status?.toLowerCase()
         )
       );
@@ -129,7 +129,6 @@ export class CustomerDashboardComponent implements OnInit{
   getStatusClass(status: string): string {
     switch (status?.toLowerCase()) {
       case 'approved':
-      case 'confirmed':
         return 'status-approved';
 
       case 'pending':
