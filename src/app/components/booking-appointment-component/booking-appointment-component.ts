@@ -495,15 +495,19 @@ confirmBooking(): void {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
     error: (error) => {
-      console.error('Booking failed:', error);
+  console.error('Booking failed:', error);
 
-      this.showToast(
-      'error',
-        'Unable to submit your appointment. Please try again.'
-      );
+  const message =
+    error?.error?.message ||
+    error?.error?.title ||
+    'Unable to submit your appointment. Please try again.';
 
-      this.isSubmitting = false;
-    }
+  this.isSubmitting = false;
+
+  this.showToast('error', message);
+
+  this.cdr.detectChanges();
+}
   });
 }
 get formattedSelectedDate(): string {

@@ -88,6 +88,7 @@ export class AdminGalleryComponent implements OnInit {
         this.errorMessage = 'Unable to load gallery images. Please try again.';
 
         this.isLoading = false;
+         this.cdr.detectChanges();
       }
     });
   }
@@ -195,9 +196,11 @@ export class AdminGalleryComponent implements OnInit {
 
     reader.onload = () => {
       this.imagePreview = reader.result as string;
+      this.cdr.detectChanges();
     };
 
     reader.readAsDataURL(file);
+    
   }
 
   // Remove selected image preview
